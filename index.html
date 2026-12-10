@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evan Gueniot-Collin — Web designer freelance à Bordeaux</title>
+<meta name="claude:search" content="Site portfolio animé d'un web designer freelance, dans le style des sites primés Awwwards. On fait défiler une page en parallax avec un hero lavande, des textes qui s'éclairent au scroll, des projets en cartes empilées et des cartes de compétences à décoller comme des stickers. Fond sombre et gris clair, typographie condensée."><meta name="description" content="Portfolio d'Evan Gueniot-Collin, web designer freelance basé à Bordeaux : web design, brand strategy, communication et expériences digitales.">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- ============ PRELOADER ============ -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__name">EVAN GUENIOT-COLLIN</span>
+    <span class="loader__count"><span class="js-count">0</span>%</span>
+  </div>
+  <div class="loader__bar"><span></span></div>
+</div>
+
+<!-- ============ CURSEUR ============ -->
+<div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"><em class="cursor__label"></em></span></div>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <a href="#accueil" class="pill pill--logo" aria-label="Accueil">
+    <img class="logo-img" src="assets/logo-e.webp" alt="Evan Gueniot-Collin" width="36" height="40">
+  </a>
+  <nav class="pill pill--nav" aria-label="Navigation principale">
+    <a href="#accueil" data-hover>ACCUEIL</a>
+    <a href="#profil" data-hover>PROFIL</a>
+    <a href="#projets" data-hover>PROJETS</a>
+    <a href="#competences" data-hover>COMPÉTENCES</a>
+  </nav>
+  <a href="contact.html" class="pill pill--contact" data-hover>
+    <img src="assets/avatar.webp" alt="" width="50" height="50">
+    <span>ME CONTACTER</span>
+  </a>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="accueil">
+  <div class="hero__bg" aria-hidden="true">
+    <!-- Fond 3D animé : à remplacer (vidéo en boucle ou scène Spline) -->
+    <video class="hero__vid" autoplay muted loop playsinline preload="auto" poster="assets/hero-bg-poster.jpg" aria-hidden="true">
+      <source src="assets/hero-bg.mp4" type="video/mp4">
+    </video>
+    <div class="hero__shade"></div>
+    <div class="blob blob--1"></div>
+    <div class="blob blob--2"></div>
+    <div class="blob blob--3"></div>
+    <div class="blob blob--4"></div>
+    <span class="hbub hbub--1"></span>
+    <span class="hbub hbub--2"></span>
+    <span class="hbub hbub--3"></span>
+    <span class="hbub hbub--4"></span>
+    <span class="hbub hbub--5"></span>
+    <span class="hbub hbub--6"></span>
+    <span class="hbub hbub--7"></span>
+    <div class="hero__grain"></div>
+  </div>
+
+  <div class="hero__bottom">
+    <button class="hero__video" data-hover data-cursor="Play" aria-label="Lire la vidéo">
+      <video src="assets/reel.mp4" poster="assets/reel-poster.jpg" autoplay muted loop playsinline preload="auto"></video>
+    </button>
+
+    <div class="hero__info">
+      <div class="hero__titles">
+        <p class="label hero__kicker"><span class="line"><span>LOCALISÉ À BORDEAUX</span></span></p>
+        <p class="label hero__kicker"><span class="line"><span>WEB DESIGNER FREELANCE</span></span></p>
+        <h1 class="hero__name" data-split="chars">EVAN GUENIOT-COLLIN</h1>
+      </div>
+      <div class="hero__cards">
+        <div class="glass glass--soft">
+          <p class="glass__title">MES LOGICIELS</p>
+          <ul class="softs">
+            <li class="soft" data-hover title="Figma"><img class="soft__ic" src="assets/icons/figma.png" alt="Figma"></li>
+            <li class="soft" data-hover title="Framer"><img class="soft__ic" src="assets/icons/framer.png" alt="Framer"></li>
+            <li class="soft" data-hover title="Photoshop"><img class="soft__ic" src="assets/icons/photoshop.png" alt="Photoshop"></li>
+            <li class="soft" data-hover title="Illustrator"><img class="soft__ic" src="assets/icons/illustrator.png" alt="Illustrator"></li>
+            <li class="soft" data-hover title="After Effects"><img class="soft__ic" src="assets/icons/aftereffects.png" alt="After Effects"></li>
+            <li class="soft" data-hover title="Premiere Pro"><img class="soft__ic" src="assets/icons/premiere.png" alt="Premiere Pro"></li>
+          </ul>
+        </div>
+        <a href="#competences" class="glass glass--domains" data-hover>
+          <p class="glass__title">MES DOMAINES
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </p>
+          <ul class="domains">
+            <li>WEB DESIGN</li><li>COMMUNICATION</li>
+            <li>BRAND STRATEGY</li><li>EXPERIENCES DIGITALES</li>
+          </ul>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI ============ -->
+<section class="statement statement--why">
+  <div class="statement__sticky">
+    <canvas class="statement__glass js-glass" aria-hidden="true"></canvas>
+    <h2 class="statement__text" data-split="words">POURQUOI JE PEUX ÊTRE LA BONNE PERSONNE&nbsp;?</h2>
+  </div>
+</section>
+
+<!-- ============ PROFIL : photos animées + à propos ============ -->
+<section class="profile" id="profil">
+  <div class="profile__sticky">
+
+    <!-- Contenu « à propos » (sous les photos) -->
+    <div class="about">
+      <div class="about__media js-about-slot">
+        <img src="assets/about-portrait.webp" alt="Portrait d'Evan Gueniot-Collin">
+      </div>
+      <div class="about__content">
+        <p class="about__text" data-split="words">CRÉATIF EN COMMUNICATION DIGITALE BASÉ À BORDEAUX, <span class="muted">AVEC UN AN D'EXPÉRIENCE EN AGENCE.</span></p>
+        <hr class="about__line">
+        <div class="stats">
+          <div class="stat"><p class="label">PROJETS RÉALISÉS</p><p class="stat__num"><span data-count="15">0</span>+</p></div>
+          <div class="stat"><p class="label">PROJETS CLIENTS</p><p class="stat__num"><span data-count="5">0</span></p></div>
+          <div class="stat"><p class="label">ANNÉES EN ÉCOLE</p><p class="stat__num"><span data-count="3">0</span></p></div>
+          <div class="stat"><p class="label">ANNÉES EN AGENCE</p><p class="stat__num"><span data-count="1">0</span></p></div>
+        </div>
+        <img class="flower js-flower" src="assets/symbole.webp" alt="">
+      </div>
+    </div>
+
+    <!-- Les photos plein écran -->
+    <div class="ph-frame js-ph-frame">
+      <div class="ph-stage js-ph-stage">
+        <!-- Séquence d'images pilotée par le scroll (assets/sequence/f000.webp → f089.webp).
+             Pour la remplacer par un export After Effects : exporte une séquence d'images
+             1672×941, nomme-les f000, f001… et change data-frames si le nombre change. -->
+        <canvas class="ph-canvas js-seq" data-path="assets/sequence/f" data-frames="90" data-ext="webp"
+                role="img" aria-label="Evan lève la tête de son ordinateur"></canvas>
+      </div>
+      <img class="ph-portrait js-ph-portrait" src="assets/about-portrait.webp" alt="">
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PROJETS ============ -->
+<section class="projects" id="projets">
+  <div class="container projects__pin">
+    <div class="sec-head">
+      <h2 class="sec-title" data-split="lines">QUELQUES EXEMPLES DE<br>PROJETS RÉALISÉS</h2>
+      <a href="contact.html" class="btn btn--light" data-hover data-magnetic><span>TRAVAILLER AVEC MOI</span></a>
+    </div>
+
+    <div class="stack">
+      <article class="project">
+        <div class="project__card">
+          <div class="project__info">
+            <div class="project__logo"><img src="assets/projets/logo-hoze.svg" alt="HOZE" class="project__logo-img" style="height:3.5rem"></div>
+            <p class="project__desc">HOZE est une marque fictive de bière artisanale premium pensée comme un voyage sensoriel. L'enjeu était de traduire visuellement une gamme de 4 bières progressant en intensité.</p>
+            <dl class="project__meta">
+              <div><dt>SERVICE :</dt><dd>Brand Identity</dd></div>
+              <div><dt>SECTEUR :</dt><dd>Bière artisanale</dd></div>
+            </dl>
+            <a href="projet-hoze.html" class="link-arrow" data-hover><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>VOIR DÉTAILS</span></a>
+          </div>
+          <div class="project__media" data-hover data-cursor="Voir"><img src="assets/projets/hoze.webp" alt="Canette et verre de bière HOZE"><div class="project__preview project__preview--3d" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/projets/preview-hoze.jpg" data-src="assets/projets/preview-hoze.mp4"></video></div></div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project__card">
+          <div class="project__info">
+            <div class="project__logo"><img src="assets/projets/logo-nightpass.webp" alt="Nightpass" class="project__logo-img" style="height:3.3rem"></div>
+            <p class="project__desc">Une campagne de communication multi-format (posts, stories, mailing) pensée pour accompagner la mise à jour de l'application NightPass et mettre en avant ses nouvelles fonctionnalités.</p>
+            <dl class="project__meta">
+              <div><dt>SERVICE :</dt><dd>Social Communication</dd></div>
+              <div><dt>SECTEUR :</dt><dd>Application &amp; Monde de la nuit</dd></div>
+            </dl>
+            <a href="projet-nightpass.html" class="link-arrow" data-hover><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>VOIR DÉTAILS</span></a>
+          </div>
+          <div class="project__media" data-hover data-cursor="Voir"><img src="assets/projets/nightpass.webp" alt="Visuel Nightpass"><div class="project__preview project__preview--3d" aria-hidden="true"><video muted loop playsinline preload="none" poster="assets/projets/preview-nightpass.jpg" data-src="assets/projets/preview-nightpass.mp4"></video></div></div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project__card">
+          <div class="project__info">
+            <div class="project__logo"><img src="assets/projets/logo-karadoc.webp" alt="Karadoc" class="project__logo-img" style="height:3.5rem"></div>
+            <p class="project__desc">Un site web immersif pensé pour retranscrire la double identité du Karadoc, auberge médiévale le jour et lieu de soirées techno la nuit, et donner envie de pousser la porte du bar.</p>
+            <dl class="project__meta">
+              <div><dt>SERVICE :</dt><dd>Web Design</dd></div>
+              <div><dt>SECTEUR :</dt><dd>Bar &amp; Vie nocturne</dd></div>
+            </dl>
+            <a href="projet-karadoc.html" class="link-arrow" data-hover><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>VOIR DÉTAILS</span></a>
+          </div>
+          <div class="project__media" data-hover data-cursor="Voir"><img src="assets/projets/karadoc.webp" alt="Comptoir du bar Karadoc"><img class="project__overlay" src="assets/projets/logo-karadoc.webp" alt=""><div class="project__preview" aria-hidden="true"><div class="mon"><img class="mon__frame" src="assets/projets/display.webp" alt=""><div class="mon__screen"><video muted loop playsinline preload="none" poster="assets/projets/preview-karadoc.jpg" data-src="assets/projets/preview-karadoc.mp4"></video></div></div></div></div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="project__card">
+          <div class="project__info">
+            <div class="project__logo"><img src="assets/projets/logo-casahinata.webp" alt="Casa Hinata" class="project__logo-img" style="height:4.4rem"></div>
+            <p class="project__desc">Un site web lumineux et immersif pensé pour mettre en valeur Casa Hinata, villa événementielle du Sud-Ouest, et guider naturellement les visiteurs vers la privatisation de leur événement.</p>
+            <dl class="project__meta">
+              <div><dt>SERVICE :</dt><dd>Web Design</dd></div>
+              <div><dt>SECTEUR :</dt><dd>Événementiel &amp; Réception</dd></div>
+            </dl>
+            <a href="projet-casahinata.html" class="link-arrow" data-hover><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>VOIR DÉTAILS</span></a>
+          </div>
+          <div class="project__media" data-hover data-cursor="Voir"><img src="assets/projets/casahinata.webp" alt="Soirée au bord de la piscine de Casa Hinata"><div class="project__preview" aria-hidden="true"><div class="mon"><img class="mon__frame" src="assets/projets/display.webp" alt=""><div class="mon__screen"><video muted loop playsinline preload="none" poster="assets/projets/preview-casahinata.jpg" data-src="assets/projets/preview-casahinata.mp4"></video></div></div></div></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CE QUE JE PEUX FAIRE ============ -->
+<section class="statement statement--what">
+  <div class="statement__sticky">
+    <canvas class="statement__glass js-glass" aria-hidden="true"></canvas>
+    <h2 class="statement__text" data-split="words">CE QUE JE PEUX FAIRE&nbsp;?</h2>
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section class="skills" id="competences">
+  <div class="container container--wide">
+    <div class="sec-head">
+      <h2 class="sec-title" data-split="lines">MES COMPÉTENCES POUR<br>VOTRE MONDE DIGITAL</h2>
+      <a href="contact.html" class="btn btn--dark" data-hover data-magnetic><span>TRAVAILLER AVEC MOI</span></a>
+    </div>
+
+    <div class="skills__grid">
+      <div class="skill js-peel">
+        <div class="skill__card">
+          <img class="skill__img" src="assets/projets/skill-1.webp" alt="">
+          <div class="skill__body">
+            <h3 class="skill__title"><span class="skill__num">01.</span> WEB DESIGN</h3>
+            <p class="skill__desc">Je crée des interfaces esthétiques, intuitives et agréables à utiliser pour le web et le mobile.</p>
+            <ul class="tags"><li>DIRECTION CREATIVE</li><li>STRATEGIE DE MARQUE</li></ul>
+            <a href="contact.html" class="link-arrow link-arrow--sm" data-hover><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>DISCUTER DE VOTRE PROJET</span></a>
+          </div>
+        </div>
+        <div class="peel" aria-hidden="false">
+          <div class="peel__cover"><button class="sticker" data-cursor="Décoller"><svg viewBox="0 0 48 60" aria-hidden="true"><use href="#pointer"/></svg><span>CLIQUE POUR<br>RÉVELER</span></button></div>
+          <div class="peel__back"></div>
+        </div>
+      </div>
+
+      <div class="skill js-peel">
+        <div class="skill__card">
+          <img class="skill__img" src="assets/projets/skill-2.webp" alt="">
+          <div class="skill__body">
+            <h3 class="skill__title"><span class="skill__num">02.</span> BRAND STRATEGY</h3>
+            <p class="skill__desc">Je construis des identités visuelles fortes et cohérentes pour donner une image à votre marque.</p>
+            <ul class="tags"><li>DIRECTION CREATIVE</li><li>STRATEGIE DE MARQUE</li></ul>
+            <a href="contact.html" class="link-arrow link-arrow--sm" data-hover><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>DISCUTER DE VOTRE PROJET</span></a>
+          </div>
+        </div>
+        <div class="peel">
+          <div class="peel__cover"><button class="sticker" data-cursor="Décoller"><svg viewBox="0 0 48 60" aria-hidden="true"><use href="#pointer"/></svg><span>CLIQUE POUR<br>RÉVELER</span></button></div>
+          <div class="peel__back"></div>
+        </div>
+      </div>
+
+      <div class="skill js-peel">
+        <div class="skill__card">
+          <img class="skill__img" src="assets/projets/skill-3.webp" alt="">
+          <div class="skill__body">
+            <h3 class="skill__title"><span class="skill__num">03.</span> COMMUNICATION</h3>
+            <p class="skill__desc">Je conçois des campagnes et des contenus qui font parler de votre marque, sur tous les formats.</p>
+            <ul class="tags"><li>RÉSEAUX SOCIAUX</li><li>MARKETING STRATEGY</li></ul>
+            <a href="contact.html" class="link-arrow link-arrow--sm" data-hover><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>DISCUTER DE VOTRE PROJET</span></a>
+          </div>
+        </div>
+        <div class="peel">
+          <div class="peel__cover"><button class="sticker" data-cursor="Décoller"><svg viewBox="0 0 48 60" aria-hidden="true"><use href="#pointer"/></svg><span>CLIQUE POUR<br>RÉVELER</span></button></div>
+          <div class="peel__back"></div>
+        </div>
+      </div>
+
+      <div class="skill js-peel">
+        <div class="skill__card">
+          <img class="skill__img" src="assets/projets/skill-4.webp" alt="">
+          <div class="skill__body">
+            <h3 class="skill__title"><span class="skill__num">04.</span> EXPÉRIENCES DIGITALES</h3>
+            <p class="skill__desc">Je crée des expériences interactives et immersives qui marquent les esprits de vos utilisateurs.</p>
+            <ul class="tags"><li>MOTION DESIGN</li><li>INTERACTIONS</li></ul>
+            <a href="contact.html" class="link-arrow link-arrow--sm" data-hover><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>DISCUTER DE VOTRE PROJET</span></a>
+          </div>
+        </div>
+        <div class="peel">
+          <div class="peel__cover"><button class="sticker" data-cursor="Décoller"><svg viewBox="0 0 48 60" aria-hidden="true"><use href="#pointer"/></svg><span>CLIQUE POUR<br>RÉVELER</span></button></div>
+          <div class="peel__back"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TÉMOIGNAGES ============ -->
+<section class="reviews">
+  <div class="reviews__head">
+    <h2 class="sec-title sec-title--center" data-split="lines">ILS LE DISENT MIEUX QUE MOI</h2>
+    <img class="flower flower--center js-flower" src="assets/symbole.webp" alt="">
+  </div>
+  <div class="reviews__row">
+    <div class="r-photo r-photo--main"><img src="assets/temoin-alexis.webp" alt="Alexis Limouzin"></div>
+    <div class="r-card">
+      <div class="r-card__top">
+        <div class="r-card__logo"><img src="assets/projets/logo-nightpass.webp" alt="Nightpass"></div>
+        <blockquote class="r-card__quote">“Evan a fait preuve d'un sens aigu de l'esthétique et d'une réelle capacité à traduire l'identité visuelle de NightPass en supports cohérents et impactants”</blockquote>
+        <p class="r-card__name">Alexis Limouzin</p>
+        <p class="r-card__role">CEO, Nightpass</p>
+      </div>
+      <div class="r-card__stats">
+        <div><p class="label">PROJETS RÉALISÉS</p><p class="r-card__num">+<span data-count="10">0</span></p></div>
+        <div><p class="label">TAUX D'AUDIENCE</p><p class="r-card__num">+<span data-count="45">0</span>%</p></div>
+        <div><p class="label">TAUX DE CONVERSION</p><p class="r-card__num">+<span data-count="15">0</span>%</p></div>
+      </div>
+    </div>
+    <button class="r-photo r-photo--thin js-review-switch" type="button" data-cursor="Voir l'avis" aria-label="Voir l'avis suivant"><img src="assets/temoin-2.webp" alt="Baptiste Gomard"></button>
+    <div class="r-photo r-photo--thin"><img src="assets/temoin-3.webp" alt=""></div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <h2 class="footer__title" data-split="chars">VOUS VENEZ D'ARRIVER AU FOOTER</h2>
+  <a href="contact.html" class="btn btn--dark btn--xl" data-hover data-magnetic><span>ME CONTACTER</span></a>
+  <div class="footer__bar">
+    <nav class="footer__nav" aria-label="Pied de page">
+      <a href="#accueil" data-hover>ACCUEIL</a><a href="#profil" data-hover>PROFIL</a><a href="#projets" data-hover>PROJETS</a><a href="#competences" data-hover>COMPÉTENCES</a>
+    </nav>
+    <div class="footer__contact">
+      <a href="https://www.linkedin.com/in/evan-gueniot-collin-6019aa2a2/" target="_blank" rel="noopener" data-hover>LINKEDIN</a>
+      <a href="mailto:evangc1212@gmail.com" data-hover>EVANGC1212@GMAIL.COM</a>
+      <a href="tel:+33695749535" data-hover>+33695749535</a>
+    </div>
+  </div>
+  <div class="footer__giant" aria-hidden="true">
+    <span>F</span><span>O</span><span>O</span><span>T</span><span>E</span><span>R</span>
+  </div>
+</footer>
+
+<!-- ============ SPRITE SVG ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="arrow-line" viewBox="0 0 24 24"><path d="M3 12h14M12 6l6 6-6 6M21 5v14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><circle cx="8" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 13 20 4M17 7l2.5 2.5M15 9l2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="pointer" viewBox="0 0 48 60"><path d="M6 4 6 46 17 36 25 55 32 52 24 33 40 33Z" fill="#fff" stroke="#151515" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="reel-lb" aria-hidden="true">
+  <button class="reel-lb__close" data-hover aria-label="Fermer">FERMER</button>
+  <video src="assets/reel.mp4" playsinline loop controls preload="none"></video>
+</div>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/glass.js"></script>
+<script src="js/hero-bubbles.js" defer></script>
+</body>
+</html>
