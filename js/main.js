@@ -57,7 +57,7 @@
   $$('[data-split="lines"]').forEach(splitLines);
 
   /* ---------------- Smooth scroll ---------------- */
-  const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1 });
+  const lenis = new Lenis({ lerp: reduce ? 1 : 0.085, wheelMultiplier: 1 });
   window.lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -132,7 +132,10 @@
     else img.addEventListener('load', () => loaded++, { once: true }), img.addEventListener('error', () => loaded++, { once: true });
   });
 
-  const loadTl = gsap.timeline();
+  // arrivée depuis une autre page du site : pas de preloader, le rideau de transition suffit
+  const fromPage = document.documentElement.classList.contains('pt-on');
+  const loadTl = gsap.timeline({ paused: fromPage });
+  if (fromPage) requestAnimationFrame(() => intro(true));
   loadTl.to(counter, {
     v: 100, duration: reduce ? 0.2 : 2, ease: 'power2.inOut',
     onUpdate() {
@@ -285,7 +288,9 @@
   }
   frames[0].src = `${seqCanvas.dataset.path}${pad(0)}.${seqCanvas.dataset.ext}`;
   frames[N - 1].src = `${seqCanvas.dataset.path}${pad(N - 1)}.${seqCanvas.dataset.ext}`;
-  for (let i = 1; i < N - 1; i++) frames[i].src = `${seqCanvas.dataset.path}${pad(i)}.${seqCanvas.dataset.ext}`;
+  // le reste de la séquence se charge après la page (le hero passe en priorité)
+  const loadRest = () => { for (let i = 1; i < N - 1; i++) frames[i].src = `${seqCanvas.dataset.path}${pad(i)}.${seqCanvas.dataset.ext}`; };
+  if (document.readyState === 'complete') setTimeout(loadRest, 300); else addEventListener('load', () => setTimeout(loadRest, 300), { once: true });
   sizeCanvas();
   addEventListener('resize', sizeCanvas);
 
@@ -535,8 +540,8 @@
   const btn = row && row.querySelector('.js-review-switch');
   if (!btn) return;
   const REVIEWS = [
-    { img: 'assets/temoin-alexis.webp', name: 'Alexis Limouzin', role: 'CEO, Nightpass',
-      brand: '<img src="assets/projets/logo-nightpass.webp" alt="Nightpass">',
+    { img: 'assets/temoin-alexis.webp', name: 'Alexis Limouzin', role: 'CEO, NightPass',
+      brand: '<img src="assets/projets/logo-nightpass.webp" alt="NightPass">',
       quote: "“Evan a fait preuve d'un sens aigu de l'esthétique et d'une réelle capacité à traduire l'identité visuelle de NightPass en supports cohérents et impactants”",
       stats: [['+', 10, ''], ['+', 45, '%'], ['+', 15, '%']] },
     { img: 'assets/temoin-2.webp', name: 'Baptiste Gomard', role: 'CEO, Wevos Agency',
@@ -607,6 +612,6 @@
     if (!media || !link) return;
     media.style.cursor = 'pointer';
     media.setAttribute('role', 'link');
-    media.addEventListener('click', () => { location.href = link.getAttribute('href'); });
+    media.addEventListener('click', () => { const h = link.getAttribute('href'); window.pageGo ? window.pageGo(new URL(h, location.href).href) : (location.href = h); });
   });
 })();

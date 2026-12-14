@@ -139,11 +139,11 @@ document.querySelectorAll('.statement').forEach(sec => {
     const data = new Float32Array(12);
     BALLS.forEach((b, i) => {
       const lead = i === 0 ? { x: txp, y: typ } : pos[0];
-      const ox = b.off[0] * H + Math.sin(t * (0.8 + i * 0.3) + i) * H * 0.02;
-      const oy = b.off[1] * H + Math.cos(t * (0.7 + i * 0.25) + i) * H * 0.02;
+      const ox = b.off[0] * Math.min(H, W * 0.95) + Math.sin(t * (0.8 + i * 0.3) + i) * H * 0.02;
+      const oy = b.off[1] * Math.min(H, W * 0.95) + Math.cos(t * (0.7 + i * 0.25) + i) * H * 0.02;
       pos[i].x += (lead.x + ox - pos[i].x) * (idle ? b.lag * 0.4 : b.lag);
       pos[i].y += (lead.y + oy - pos[i].y) * (idle ? b.lag * 0.4 : b.lag);
-      data[i * 3] = pos[i].x * dpr; data[i * 3 + 1] = pos[i].y * dpr; data[i * 3 + 2] = b.r * H * dpr;
+      data[i * 3] = pos[i].x * dpr; data[i * 3 + 1] = pos[i].y * dpr; data[i * 3 + 2] = b.r * Math.min(H, W * 0.95) * dpr;
     });
     drawText();
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, tc);
