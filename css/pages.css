@@ -85,3 +85,49 @@ body.subpage.is-light{background:var(--light);color:var(--dark)}
 /* les 2 dernières images : deux carrés côte à côte */
 .case__duo{display:grid;grid-template-columns:1fr 1fr;align-items:start}
 .case__duo .ph{height:auto;aspect-ratio:1/1}
+
+/* ---------- Pages détails : mise en page v2 (maquette Evan) ---------- */
+.case .wrap{width:min(120rem,calc(100% - 6.4rem))}
+.case .case__next.wrap{width:calc(100% - 4.8rem)}
+.case__title{font-size:4rem}
+.case__sub{font-size:1.5rem;max-width:none}
+.case__meta{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.2rem;border-top:1px solid rgba(255,255,255,.7);border-bottom:1px solid rgba(255,255,255,.7)}
+.case__meta div{padding:1.2rem 1.6rem 1.4rem}
+.case__meta div:first-child{padding-left:0}
+.case__meta div + div{border-left:1px solid rgba(255,255,255,.7)}
+.case__meta dt{font-family:var(--f-display);font-size:2rem;line-height:1.2;color:rgba(255,255,255,.62)}
+.case__meta dd{margin:.4rem 0 0;font-family:var(--f-body);font-size:1.7rem;color:#fff}
+.case__hero{margin-top:6.4rem;height:min(60rem,72vh)}
+.case__text{margin-top:8rem}
+.case__text p{font-size:1.5rem;max-width:none}
+.case__gallery{margin-top:6.4rem}
+.ph--wide{height:60rem}
+.case__duo .ph{height:45rem}
+.case__duo{gap:3.2rem;margin-top:6.4rem}
+.case__text--split{display:grid;grid-template-columns:29rem 1fr;align-items:start}
+.case__text--split .case__h{margin:0}
+.case__text--split p{grid-column:2}
+.case__next{margin-top:9rem}
+@media (max-width:900px){
+  .case__meta{grid-template-columns:1fr 1fr}
+  .case__meta div:nth-child(3){padding-left:0;border-left:0}
+  .case__meta div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.3)}
+  .case__text--split{display:block}
+  .case__text--split .case__h{margin-bottom:2rem}
+  .case__duo .ph{height:34rem}
+}
+.case__duo .ph{aspect-ratio:auto;width:auto}
+.next-card__tags{font-family:var(--f-display);font-size:1.6rem;letter-spacing:.02em;padding:.9rem 2rem;border:1px solid rgba(255,255,255,.35);border-radius:1.2rem;bottom:9rem}
+.next-card__title{font-size:4rem}
+@media (max-width:900px){
+  .case{padding-top:11rem}
+  .case__title{font-size:3.2rem}
+  .case__hero{height:42rem}
+  .ph--wide{height:34rem}
+  .case__duo{gap:1.2rem;margin-top:1.2rem}
+  .case__duo .ph{height:auto;aspect-ratio:1/1}
+  .case .case__next.wrap{width:calc(100% - 3.2rem)}
+  .next-card{height:44rem}
+  .next-card__tags{left:2rem;bottom:auto;top:2rem;font-size:1.3rem;padding:.7rem 1.2rem}
+  .next-card__title{left:2rem;right:2rem;bottom:2rem;font-size:2.8rem}
+}

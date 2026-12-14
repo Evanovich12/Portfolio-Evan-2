@@ -10,7 +10,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- scroll fluide ---- */
-  const lenis = new Lenis({ lerp: 0.085 });
+  const lenis = new Lenis({ lerp: reduce ? 1 : 0.085 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -93,11 +93,26 @@
         f.closest('.field').classList.toggle('is-error', bad); if (bad) ok = false;
       });
       if (!ok) { status.textContent = 'Merci de remplir tous les champs.'; return; }
-      const d = Object.fromEntries(new FormData(form));
-      const subject = `Projet — ${d.prenom} ${d.nom}`;
-      const body = `${d.message}\n\n${d.prenom} ${d.nom}\n${d.email}\n${d.tel}`;
-      location.href = `mailto:evangc1212@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = 'Votre logiciel de mail va s’ouvrir avec votre message.';
+      const fd = new FormData(form);
+      const d = Object.fromEntries(fd);
+      const mailto = () => {
+        const subject = `Projet — ${d.prenom} ${d.nom}`;
+        const body = `${d.message}\n\n${d.prenom} ${d.nom}\n${d.email}\n${d.tel}`;
+        location.href = `mailto:evangc1212@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.textContent = 'Votre logiciel de mail va s’ouvrir avec votre message.';
+      };
+      // en ligne (Netlify Forms) : envoi direct ; sinon, repli sur le logiciel de mail
+      if (!/^https?:$/.test(location.protocol)) return mailto();
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; status.textContent = 'Envoi en cours…';
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() })
+        .then(r => {
+          if (!r.ok) throw new Error(r.status);
+          form.reset(); status.textContent = 'Merci ! Votre message est bien envoyé, je vous réponds très vite.';
+          form.classList.add('is-sent');
+        })
+        .catch(mailto)
+        .finally(() => { btn.disabled = false; });
     });
   }
 
