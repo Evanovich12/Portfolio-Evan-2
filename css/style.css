@@ -452,3 +452,8 @@ html.pt-on .loader{display:none}
 /* stats : chiffres alignés même si un libellé passe sur 2 lignes */
 .stat{display:flex;flex-direction:column;justify-content:space-between}
 @media (max-width:900px){.projects{border-radius:2.4rem 2.4rem 0 0;margin-top:-2.4rem}}
+/* libellés des stats sur une seule ligne */
+.stats{grid-template-columns:repeat(2,max-content);column-gap:7rem}
+.stat .label{white-space:nowrap}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,max-content);column-gap:2.4rem}.stat .label{font-size:1.5rem}}
+@media (max-width:380px){.stat .label{font-size:1rem}}
