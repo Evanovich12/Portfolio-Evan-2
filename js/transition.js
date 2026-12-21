@@ -49,3 +49,29 @@
   // retour arrière (cache du navigateur) : on enlève le rideau
   addEventListener('pageshow', ev => { if (ev.persisted) { set('inset(0 0 100% 0)'); pt.style.pointerEvents = 'none'; } });
 })();
+
+/* URLs propres en ligne : /projet-hoze au lieu de /projet-hoze.html, / au lieu de /index.html#accueil */
+(() => {
+  // en local (double-clic sur le fichier) ou dans l'aperçu Claude, on garde les .html
+  if (!/^https?:$/.test(location.protocol) || /claude/i.test(location.hostname)) return;
+  const clean = path => path.replace(/(^|\/)index\.html$/, '$1').replace(/\.html$/, '');
+  // l'adresse affichée : sans .html ni #ancre
+  const shown = clean(location.pathname);
+  if (shown !== location.pathname || location.hash) {
+    try { if (location.hash) sessionStorage.setItem('goto', location.hash); } catch (e) {}
+    history.replaceState(null, '', shown + location.search);
+  }
+  // les liens du site : même chose, l'ancre est passée en mémoire pour la page d'arrivée
+  const fix = () => document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (!h || h.startsWith('#') || /^[a-z]+:/i.test(h) || !/\.html(#|$)/.test(h)) return;
+    const [path, hash] = h.split('#');
+    a.setAttribute('href', clean(path) || './');
+    if (hash) a.dataset.goto = '#' + hash;
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-goto]');
+    if (a) try { sessionStorage.setItem('goto', a.dataset.goto); } catch (err) {}
+  }, true);
+})();

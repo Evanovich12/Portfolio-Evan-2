@@ -615,3 +615,18 @@
     media.addEventListener('click', () => { const h = link.getAttribute('href'); window.pageGo ? window.pageGo(new URL(h, location.href).href) : (location.href = h); });
   });
 })();
+
+/* arrivée depuis une autre page vers une section (ex. « Compétences ») : on y descend sans #ancre dans l'adresse */
+(() => {
+  let g = null;
+  try { g = sessionStorage.getItem('goto'); sessionStorage.removeItem('goto'); } catch (e) {}
+  if (!g && location.hash) g = location.hash;
+  if (!g || g === '#accueil') return;
+  const go = () => {
+    const t = document.querySelector(g); if (!t) return;
+    ScrollTrigger.refresh();
+    if (window.lenis) window.lenis.scrollTo(t, { immediate: true, force: true }); else t.scrollIntoView();
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  };
+  if (document.readyState === 'complete') setTimeout(go, 700); else addEventListener('load', () => setTimeout(go, 700), { once: true });
+})();
