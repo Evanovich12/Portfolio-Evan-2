@@ -338,46 +338,6 @@
   }));
 
   /* =========================================================
-     6. PROJETS — chaque card passe par-dessus la précédente
-     ========================================================= */
-  const projects = $$('.project');
-  // voile sombre posé sur chaque bloc (et pas sur toute la card) : rien ne grise l'espace entre les 2 blocs
-  const shades = projects.map(p => $$('.project__info, .project__media', p).map(b => {
-    const sh = document.createElement('div'); sh.className = 'project__shade'; b.append(sh); return sh;
-  }));
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 901px)', () => {
-    gsap.set(projects, { zIndex: i => i + 1 });
-    const steps = projects.length - 1;
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: '.projects__pin', start: 'top top',
-        end: () => '+=' + innerHeight * 1.2 * steps,
-        pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true
-      }
-    });
-    // chaque projet reste un moment à l'écran (lecture + bouton « voir les détails ») avant le suivant
-    const HOLD = 0.55;
-    for (let k = 1; k <= steps; k++) {
-      const at = HOLD + (k - 1) * (1 + HOLD);
-      tl.fromTo(projects[k], { y: () => innerHeight * 0.75 }, { y: 0, duration: 1, ease: 'power2.out', immediateRender: true }, at);
-      // superposition : les projets précédents reculent et dépassent légèrement en haut
-      // superposition légère : seul le projet précédent dépasse un peu, les plus anciens disparaissent
-      tl.to(projects[k - 1], { scale: 0.97, y: -14, duration: 1, ease: 'power2.out' }, at)
-        .to(shades[k - 1], { opacity: 0.35, duration: 1, ease: 'power2.out' }, at);
-      if (k >= 2) tl.to(projects[k - 2], { autoAlpha: 0, duration: 0.4, ease: 'power1.in' }, at);
-    }
-    tl.to({}, { duration: HOLD });
-  });
-  mm.add('(max-width: 900px)', () => {
-    projects.forEach(p => gsap.from(p, {
-      y: 60, autoAlpha: 0, duration: 1, ease: 'expo.out',
-      scrollTrigger: { trigger: p, start: 'top 88%' }
-    }));
-  });
-
-  /* =========================================================
      7. COMPÉTENCES — sticker qu'on décolle
      ========================================================= */
   const dot = (p, u) => p[0] * u[0] + p[1] * u[1];
@@ -451,10 +411,50 @@
   });
 
   // la section marque un arrêt : on ne peut pas la traverser d'un seul coup de molette
-  mm.add('(min-width: 901px)', () => {
+  gsap.matchMedia().add('(min-width: 901px)', () => {
     // le blocage se cale sur le contenu (titre + compétences) centré sous le menu, pas sur le bas de la section
     const box = $('.skills > .container');
-    ScrollTrigger.create({ trigger: box, pin: '.skills', start: () => (box.offsetHeight > innerHeight - 140 ? 'top top+=110' : 'center center+=45'), end: '+=70%', pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true });
+    ScrollTrigger.create({ trigger: box, pin: '.skills', start: () => (box.offsetHeight > innerHeight - 140 ? 'top top+=110' : 'center center+=45'), end: '+=40%', pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true });
+  });
+
+  /* =========================================================
+     6. PROJETS — chaque card passe par-dessus la précédente
+     ========================================================= */
+  const projects = $$('.project');
+  // voile sombre posé sur chaque bloc (et pas sur toute la card) : rien ne grise l'espace entre les 2 blocs
+  const shades = projects.map(p => $$('.project__info, .project__media', p).map(b => {
+    const sh = document.createElement('div'); sh.className = 'project__shade'; b.append(sh); return sh;
+  }));
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    gsap.set(projects, { zIndex: i => i + 1 });
+    const steps = projects.length - 1;
+    const tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.projects__pin', start: 'top top',
+        end: () => '+=' + innerHeight * 1.2 * steps,
+        pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true
+      }
+    });
+    // chaque projet reste un moment à l'écran (lecture + bouton « voir les détails ») avant le suivant
+    const HOLD = 0.55;
+    for (let k = 1; k <= steps; k++) {
+      const at = HOLD + (k - 1) * (1 + HOLD);
+      tl.fromTo(projects[k], { y: () => innerHeight * 0.75 }, { y: 0, duration: 1, ease: 'power2.out', immediateRender: true }, at);
+      // superposition : les projets précédents reculent et dépassent légèrement en haut
+      // superposition légère : seul le projet précédent dépasse un peu, les plus anciens disparaissent
+      tl.to(projects[k - 1], { scale: 0.97, y: -14, duration: 1, ease: 'power2.out' }, at)
+        .to(shades[k - 1], { opacity: 0.35, duration: 1, ease: 'power2.out' }, at);
+      if (k >= 2) tl.to(projects[k - 2], { autoAlpha: 0, duration: 0.4, ease: 'power1.in' }, at);
+    }
+    tl.to({}, { duration: HOLD });
+  });
+  mm.add('(max-width: 900px)', () => {
+    projects.forEach(p => gsap.from(p, {
+      y: 60, autoAlpha: 0, duration: 1, ease: 'expo.out',
+      scrollTrigger: { trigger: p, start: 'top 88%' }
+    }));
   });
 
   /* =========================================================
@@ -463,7 +463,7 @@
   /* le bloc témoignages reste statique ; transition parallax entre compétences et témoignages */
   gsap.fromTo('.skills > .container', { y: 0, opacity: 1 }, {
     y: () => innerHeight * 0.4, opacity: 0.35, ease: 'none',
-    scrollTrigger: { trigger: '.reviews', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true }
+    scrollTrigger: { trigger: '.projects', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true }
   });
   gsap.from('.reviews .flower', {
     rotate: -180, scale: 0, duration: 1.2, ease: 'back.out(1.6)',
