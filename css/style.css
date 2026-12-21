@@ -32,7 +32,7 @@
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:calc(100vw / 144);-webkit-text-size-adjust:100%}
-@media (min-width:1920px){html{font-size:13.33px}}
+@media (min-width:2560px){html{font-size:17.78px}}
 body{background:var(--dark);color:var(--white);font-family:var(--f-body);font-size:1.6rem;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.is-loading{overflow:hidden}
 img{display:block;max-width:100%}
@@ -439,3 +439,16 @@ html.pt-on .loader{display:none}
   .hero__vid{display:none}
   .hero__bg{background:url(../assets/hero-bg-poster.jpg) center/cover}
 }
+/* très petits écrans (≤ 380px) */
+@media (max-width:380px){
+  .glass--soft{display:none}
+  .hero__name{font-size:3.2rem}
+  .r-card__stats{gap:1.2rem}
+  .r-card__num{font-size:2.4rem}
+}
+/* transition compétences -> projets : le bloc projets passe par-dessus (comme les avis) */
+.projects{position:relative;z-index:2;border-radius:4.8rem 4.8rem 0 0;margin-top:-4.8rem;box-shadow:0 -3rem 6rem rgba(0,0,0,.08)}
+.skills{position:relative;z-index:1}
+/* stats : chiffres alignés même si un libellé passe sur 2 lignes */
+.stat{display:flex;flex-direction:column;justify-content:space-between}
+@media (max-width:900px){.projects{border-radius:2.4rem 2.4rem 0 0;margin-top:-2.4rem}}
