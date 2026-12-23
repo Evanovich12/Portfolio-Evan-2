@@ -58,6 +58,7 @@ tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
 #login input{flex:1}
 .err{color:#ff7b7b;margin-top:10px;min-height:20px}
 .note{color:var(--muted);font-size:12.5px;margin-top:12px;max-width:900px}
+.errbox{margin-top:14px;border:1px solid #6b2a2a;background:#2a1515;color:#ffb3b3;border-radius:10px;padding:12px 14px;font-size:13px;white-space:pre-line}
 </style>
 </head>
 <body>
@@ -78,14 +79,16 @@ tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
   <section class="panel">
     <div class="row"><span class="mono lab">Métiers</span><div class="row" id="cats"></div></div>
     <div class="row"><span class="mono lab">Villes</span><div class="row" id="cities"></div></div>
+    <p class="note" style="margin:6px 0 0 118px">Aucune ville cochée = toute la métropole. La recherche quadrille la zone en petits carrés pour récupérer <b>tous</b> les résultats, pas seulement les 60 premiers.</p>
     <div class="row"><span class="mono lab">Autre</span><input type="text" id="custom" placeholder="Ex : coiffeur, boulangerie, garage (séparés par des virgules)" style="flex:1;max-width:560px"></div>
-    <div class="row"><span class="mono lab">Profondeur</span>
-      <select id="pages"><option value="1">20 résultats par recherche</option><option value="2">40 résultats par recherche</option><option value="3" selected>60 résultats par recherche</option></select>
+    <div class="row"><span class="mono lab"></span>
       <button class="btn btn--blue" id="run">Lancer la recherche</button>
+      <button class="btn" id="stop" hidden>Arrêter</button>
       <span class="mono" id="estimate"></span>
     </div>
     <p class="status" id="status"></p>
     <div class="bar"><i id="prog"></i></div>
+    <div class="errbox" id="errbox" hidden></div>
   </section>
 
   <section>
@@ -113,10 +116,17 @@ tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
 <script>
 (() => {
   const API = '/api/places';
-  const CATS = { 'Électricien': 'électricien', 'Plombier': 'plombier', 'Chauffagiste': 'chauffagiste', 'Maçon': 'maçon', 'Entreprise de bâtiment': 'entreprise de bâtiment', 'Peintre en bâtiment': 'peintre en bâtiment', 'Menuisier': 'menuisier', 'Restaurant': 'restaurant', 'Bar': 'bar' };
+  // mot-clé de recherche + type Google officiel quand il existe (résultats plus précis)
+  const CATS = {
+    'Électricien': ['électricien', 'electrician'], 'Plombier': ['plombier', 'plumber'], 'Chauffagiste': ['chauffagiste', ''],
+    'Maçon': ['maçon', ''], 'Entreprise de bâtiment': ['entreprise de bâtiment', 'general_contractor'], 'Couvreur': ['couvreur', 'roofing_contractor'],
+    'Peintre en bâtiment': ['peintre en bâtiment', 'painter'], 'Menuisier': ['menuisier', ''], 'Restaurant': ['restaurant', 'restaurant'], 'Bar': ['bar', 'bar']
+  };
   const DEFAULT_CATS = ['Électricien', 'Plombier', 'Entreprise de bâtiment', 'Restaurant', 'Bar'];
   const CITIES = ['Bordeaux', 'Mérignac', 'Pessac', 'Talence', 'Bègles', 'Le Bouscat', "Villenave-d'Ornon", 'Gradignan', 'Cenon', 'Lormont', 'Bruges', 'Eysines', 'Floirac', 'Blanquefort', 'Saint-Médard-en-Jalles'];
-  const DEFAULT_CITIES = ['Bordeaux'];
+  const DEFAULT_CITIES = [];
+  // Bordeaux Métropole (sud, ouest, nord, est)
+  const ZONE = { s: 44.73, w: -0.78, n: 44.98, e: -0.42 };
   const STATUS = { '': 'À contacter', appele: 'Appelé', rappeler: 'À rappeler', interesse: 'Intéressé', client: 'Client', pas: 'Pas intéressé' };
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -148,48 +158,87 @@ tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
 
   const picked = sel => [...document.querySelectorAll(sel + ' input:checked')].map(i => i.value);
   const jobs = () => {
-    const cats = picked('#cats').map(c => [c, CATS[c]]);
-    $('#custom').value.split(',').map(s => s.trim()).filter(Boolean).forEach(s => cats.push([s.charAt(0).toUpperCase() + s.slice(1), s]));
-    const out = []; cats.forEach(([label, q]) => picked('#cities').forEach(city => out.push({ label, city, q: `${q} ${city}` })));
+    const out = picked('#cats').map(c => ({ label: c, q: CATS[c][0], type: CATS[c][1] }));
+    $('#custom').value.split(',').map(t => t.trim()).filter(Boolean).forEach(t => out.push({ label: t.charAt(0).toUpperCase() + t.slice(1), q: t, type: '' }));
     return out;
   };
-  const updEstimate = () => { const n = jobs().length, p = +$('#pages').value; $('#estimate').textContent = n ? `${n} recherche${n > 1 ? 's' : ''} · jusqu'à ${n * p} requêtes Google` : ''; };
-  document.addEventListener('change', e => { if (e.target.closest('.panel')) updEstimate(); });
+  const updEstimate = () => { const n = jobs().length; $('#estimate').textContent = n ? `${n} métier${n > 1 ? 's' : ''} · au moins ${n * 9} requêtes Google, plus là où il y a beaucoup d'entreprises` : ''; };
+  document.addEventListener('change', e => { if (e.target.closest('.panel')) { updEstimate(); render(); } });
   $('#custom').addEventListener('input', updEstimate); updEstimate();
 
-  // ---------- recherche ----------
-  $('#run').addEventListener('click', async () => {
-    const list = jobs(); if (!list.length) { $('#status').textContent = 'Choisis au moins un métier et une ville.'; return; }
-    $('#run').disabled = true; let found = 0, withSite = 0, errors = 0;
-    for (let i = 0; i < list.length; i++) {
-      const j = list[i];
-      $('#status').textContent = `Recherche ${i + 1}/${list.length} : ${j.label} à ${j.city}…`;
-      $('#prog').style.width = (i / list.length * 100) + '%';
-      try {
-        const d = await call({ query: j.q, pages: +$('#pages').value });
-        d.places.forEach(p => {
-          if (p.website) { withSite++; return; }
-          const city = (p.address || '').match(/\d{5}\s+([^,]+)/)?.[1]?.trim() || j.city;
-          if (!results.has(p.id)) { results.set(p.id, { ...p, cat: j.label, city }); found++; }
-        });
-      } catch (e) {
-        errors++; $('#status').textContent = `Erreur sur « ${j.q} » : ${e.message}`;
-        if (e.status === 401) { sessionStorage.removeItem('adm-pw'); location.reload(); return; }
-        await new Promise(r => setTimeout(r, 1200));
+  const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const errors = new Map();
+  const showErrors = () => {
+    const box = $('#errbox'); box.hidden = !errors.size;
+    box.textContent = [...errors].map(([m, n]) => `${n} × ${m}`).join('\n') + (errors.size ? '\n\n' + hint([...errors.keys()].join(' ')) : '');
+  };
+  const hint = m => /referer|referrer|API_KEY_HTTP_REFERRER/i.test(m) ? 'Ta clé est limitée à des sites web : la recherche se fait côté serveur, sans site d’origine. Dans Google Cloud → Identifiants → ta clé, mets « Restrictions relatives aux applications » sur « Aucune » (garde la restriction d’API sur Places API (New)).'
+    : /not been used|disabled|SERVICE_DISABLED/i.test(m) ? 'Active « Places API (New) » dans Google Cloud (API et services → Bibliothèque), attends 2 minutes puis relance.'
+    : /API key not valid|API_KEY_INVALID/i.test(m) ? 'La clé dans Vercel est incorrecte : vérifie GOOGLE_PLACES_KEY (sans espace ni guillemets), puis redéploie.'
+    : /billing|BILLING/i.test(m) ? 'Google demande un compte de facturation actif sur ce projet Cloud.'
+    : /blocked|API_KEY_SERVICE_BLOCKED|restrict/i.test(m) ? 'La clé n’autorise pas cette API : dans ses « Restrictions d’API », coche « Places API (New) ».'
+    : /manquantes/i.test(m) ? 'Dans Vercel : Deployments → ⋯ → Redeploy, pour que les variables soient prises en compte.' : '';
+
+  let stopped = false, reqs = 0, found = 0, withSite = 0;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const split = r => { const mx = (r.s + r.n) / 2, my = (r.w + r.e) / 2; return [{ s: r.s, w: r.w, n: mx, e: my }, { s: r.s, w: my, n: mx, e: r.e }, { s: mx, w: r.w, n: r.n, e: my }, { s: mx, w: my, n: r.n, e: r.e }]; };
+  const grid = (r, k) => { const out = [], dy = (r.n - r.s) / k, dx = (r.e - r.w) / k; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) out.push({ s: r.s + i * dy, w: r.w + j * dx, n: r.s + (i + 1) * dy, e: r.w + (j + 1) * dx }); return out; };
+
+  // une case : jusqu'à 3 pages (60 résultats, limite Google) ; si elle est pleine, on la coupe en 4 et on recommence dedans
+  async function scan(job, rect, depth) {
+    let token = null, n = 0, pages = 0;
+    do {
+      if (stopped) return;
+      let d;
+      for (let tries = 0; ; tries++) {
+        try { reqs++; d = await call({ query: job.q, type: job.type, rect, pageToken: token }); break; }
+        catch (e) {
+          if (e.status === 401) { sessionStorage.removeItem('adm-pw'); location.reload(); return; }
+          errors.set(e.message, (errors.get(e.message) || 0) + 1); showErrors();
+          if (tries >= 1 || e.status === 400 || e.status === 500) return;
+          await sleep(1500);
+        }
       }
+      n += d.count; pages++; token = d.next;
+      d.places.forEach(p => {
+        if (p.website) { withSite++; return; }
+        if (results.has(p.id)) return;
+        const city = (p.address || '').match(/\d{5}\s+([^,]+)/)?.[1]?.trim() || '';
+        results.set(p.id, { ...p, cat: job.label, city }); found++;
+      });
+      $('#status').textContent = `${job.label} : ${found} entreprise${found > 1 ? 's' : ''} sans site trouvée${found > 1 ? 's' : ''} · ${reqs} requêtes`;
       render();
+      if (token) await sleep(250);
+    } while (token && pages < 3);
+    if (n >= 60 && depth < 5) for (const sub of split(rect)) await scan(job, sub, depth + 1);
+  }
+
+  $('#run').addEventListener('click', async () => {
+    const list = jobs(); if (!list.length) { $('#status').textContent = 'Choisis au moins un métier.'; return; }
+    stopped = false; reqs = 0; found = 0; withSite = 0; errors.clear(); showErrors();
+    $('#run').disabled = true; $('#stop').hidden = false;
+    const cells = grid(ZONE, 3);
+    for (let i = 0; i < list.length && !stopped; i++) {
+      for (let c = 0; c < cells.length && !stopped; c++) {
+        $('#prog').style.width = ((i + c / cells.length) / list.length * 100) + '%';
+        await scan(list[i], cells[c], 0);
+        if (errors.size && !found && reqs >= 3) { stopped = true; break; } // tout est refusé : inutile de consommer plus
+      }
     }
     $('#prog').style.width = '100%';
-    $('#status').textContent = `Terminé : ${found} nouvelle${found > 1 ? 's' : ''} entreprise${found > 1 ? 's' : ''} sans site (${withSite} avec un site écartées)${errors ? ` · ${errors} erreur${errors > 1 ? 's' : ''}` : ''}.`;
-    $('#run').disabled = false;
+    $('#status').textContent = `${stopped ? 'Arrêté' : 'Terminé'} : ${found} entreprise${found > 1 ? 's' : ''} sans site · ${withSite} avec un site écartée${withSite > 1 ? 's' : ''} · ${reqs} requêtes Google${errors.size ? ' · voir les erreurs ci-dessous' : ''}.`;
+    $('#run').disabled = false; $('#stop').hidden = true;
   });
+  $('#stop').addEventListener('click', () => { stopped = true; });
 
   // ---------- tableau ----------
   const val = (p, k) => k === 'st' ? (crm[p.id]?.st || '') : k === 'email' || k === 'notes' ? (crm[p.id]?.[k] || '') : (p[k] ?? '');
   function render() {
     const f = $('#filter').value.toLowerCase().trim(), fs = $('#fStatus').value, onlyPhone = $('#onlyPhone').checked;
+    const towns = picked('#cities').map(norm);
     let rows = [...results.values()].filter(p => {
       if (onlyPhone && !p.phone) return false;
+      if (towns.length && !towns.some(t => norm(p.city) === t || norm(p.address).includes(t))) return false;
       const st = crm[p.id]?.st || '';
       if (fs && (fs === 'todo' ? st !== '' : st !== fs)) return false;
       return !f || [p.name, p.city, p.cat, p.address, p.type].join(' ').toLowerCase().includes(f);
