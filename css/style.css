@@ -364,8 +364,9 @@ ul{list-style:none}
 .pill--contact:hover::before{transform:translateY(0)}
 .pill--contact img{transition:transform .55s var(--ease)}
 .pill--contact:hover img{transform:scale(1.08)}
-.pill--contact span::after{content:" →";display:inline-block;max-width:0;overflow:hidden;vertical-align:bottom;white-space:pre;transition:max-width .45s var(--ease)}
-.pill--contact:hover span::after{max-width:3ch}
+.pill--contact span{padding-right:0}
+.pill--contact span::after{content:"→";position:absolute;right:-1.4ch;top:0;opacity:0;transform:translateX(-.6ch);transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.pill--contact:hover span::after{opacity:1;transform:none}
 .header.is-on-light .pill--contact::before{background:var(--dark)}
 .header.is-on-light .pill--contact:hover{color:#fafafa}
 
@@ -465,7 +466,7 @@ html.pt-on .loader{display:none}
   .pill--logo{width:16rem}
   .logo-img{height:3.4rem}
   .pill--nav{gap:2.4rem;padding:0 2.4rem}
-  .pill--contact{height:5.6rem;min-width:0;gap:1.2rem;padding:0 2rem 0 .8rem}
+  .pill--contact{height:5.6rem;min-width:0;gap:1.2rem;padding:0 2.8rem 0 .8rem}
   .pill--contact img{width:4rem;height:4rem;border-radius:.7rem}
 }
 .hero__bottom{justify-content:flex-start}

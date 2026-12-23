@@ -102,13 +102,21 @@
         location.href = `mailto:evangc1212@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         status.textContent = 'Votre logiciel de mail va s’ouvrir avec votre message.';
       };
-      // en ligne (Netlify Forms) : envoi direct ; sinon, repli sur le logiciel de mail
+      if (d._honey) return; // robot
+      // en ligne : envoi direct vers evangc1212@gmail.com (FormSubmit) ; sinon, repli sur le logiciel de mail
       if (!/^https?:$/.test(location.protocol)) return mailto();
       const btn = form.querySelector('button[type=submit]');
       btn.disabled = true; status.textContent = 'Envoi en cours…';
-      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(fd).toString() })
-        .then(r => {
-          if (!r.ok) throw new Error(r.status);
+      fetch('https://formsubmit.co/ajax/evangc1212@gmail.com', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: `Nouveau message du portfolio — ${d.prenom} ${d.nom}`, _template: 'table', _captcha: 'false', _replyto: d.email,
+          'Prénom': d.prenom, 'Nom': d.nom, 'Email': d.email, 'Téléphone': d.tel, 'Message': d.message
+        })
+      })
+        .then(async r => {
+          const res = await r.json().catch(() => ({}));
+          if (!r.ok || String(res.success) === 'false') throw new Error(res.message || r.status);
           form.reset(); status.textContent = 'Merci ! Votre message est bien envoyé, je vous réponds très vite.';
           form.classList.add('is-sent');
         })

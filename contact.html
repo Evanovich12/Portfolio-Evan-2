@@ -47,9 +47,8 @@
   <div class="contact__content">
     <h1 class="contact__title reveal">CRÉONS ENSEMBLE VOTRE AVENIR<br>DANS LE DIGITAL</h1>
     <p class="contact__sub reveal">Parlons de vos futurs projets, explorons différentes possibilités et créons quelque chose de différent.</p>
-    <form class="form reveal" id="contact-form" name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-      <input type="hidden" name="form-name" value="contact">
-      <p hidden><label>Ne pas remplir : <input name="bot-field"></label></p>
+    <form class="form reveal" id="contact-form" name="contact" novalidate>
+            <p hidden><label>Ne pas remplir : <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
       <label class="field"><span>PRÉNOM <i>*</i></span><input name="prenom" autocomplete="given-name" placeholder="Thomas" required></label>
       <label class="field"><span>NOM <i>*</i></span><input name="nom" autocomplete="family-name" placeholder="Coutignon" required></label>
       <label class="field"><span>E-MAIL <i>*</i></span><input name="email" type="email" autocomplete="email" placeholder="thomas.ctn@gmail.com" required></label>
