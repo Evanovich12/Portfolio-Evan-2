@@ -116,11 +116,12 @@
       })
         .then(async r => {
           const res = await r.json().catch(() => ({}));
-          if (!r.ok || String(res.success) === 'false') throw new Error(res.message || r.status);
+          if (/activat/i.test(res.message || '')) { status.textContent = 'Formulaire pas encore activé : un mail d’activation FormSubmit vient d’être envoyé à evangc1212@gmail.com (regarde aussi les spams).'; return; }
+          if (!r.ok || String(res.success) === 'false') throw new Error(res.message || ('Erreur ' + r.status));
           form.reset(); status.textContent = 'Merci ! Votre message est bien envoyé, je vous réponds très vite.';
           form.classList.add('is-sent');
         })
-        .catch(mailto)
+        .catch(err => { console.warn('Envoi du formulaire impossible :', err && err.message); status.textContent = 'L’envoi direct a échoué (' + ((err && err.message) || 'réseau') + '). Votre logiciel de mail va s’ouvrir à la place.'; setTimeout(mailto, 1800); })
         .finally(() => { btn.disabled = false; });
     });
   }
