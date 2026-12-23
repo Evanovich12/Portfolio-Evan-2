@@ -459,6 +459,14 @@ html.pt-on .loader{display:none}
 @media (max-width:380px){.stat .label{font-size:1rem}}
 @media (max-width:600px){.hero__kicker{white-space:nowrap;font-size:1.3rem}}
 /* hero épuré : nom et infos seuls, alignés à gauche ; menu à 16px */
-.pill--nav a{font-size:1.6rem}
+.pill--nav a,.pill--contact span{font-size:1.6rem}
+@media (min-width:901px){
+  .pill{height:5.6rem;border-radius:1rem}
+  .pill--logo{width:16rem}
+  .logo-img{height:3.4rem}
+  .pill--nav{gap:2.4rem;padding:0 2.4rem}
+  .pill--contact{height:5.6rem;min-width:0;gap:1.2rem;padding:0 2rem 0 .8rem}
+  .pill--contact img{width:4rem;height:4rem;border-radius:.7rem}
+}
 .hero__bottom{justify-content:flex-start}
 .hero__info{align-items:flex-start;text-align:left}
