@@ -176,6 +176,7 @@ tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
     : /not been used|disabled|SERVICE_DISABLED/i.test(m) ? 'Active « Places API (New) » dans Google Cloud (API et services → Bibliothèque), attends 2 minutes puis relance.'
     : /API key not valid|API_KEY_INVALID/i.test(m) ? 'La clé dans Vercel est incorrecte : vérifie GOOGLE_PLACES_KEY (sans espace ni guillemets), puis redéploie.'
     : /billing|BILLING/i.test(m) ? 'Google demande un compte de facturation actif sur ce projet Cloud.'
+    : /does not have permission|PERMISSION_DENIED/i.test(m) ? 'Google refuse la clé pour Places API (New). Vérifie dans Google Cloud : 1) API et services → Bibliothèque → « Places API (New) » est bien ACTIVÉE (l’ancienne « Places API » ne suffit pas) ; 2) la clé est dans ce même projet ; 3) dans la clé, « Restrictions d’API » inclut « Places API (New) » ; 4) un compte de facturation est associé au projet. Attends 2–5 minutes après un changement.'
     : /blocked|API_KEY_SERVICE_BLOCKED|restrict/i.test(m) ? 'La clé n’autorise pas cette API : dans ses « Restrictions d’API », coche « Places API (New) ».'
     : /manquantes/i.test(m) ? 'Dans Vercel : Deployments → ⋯ → Redeploy, pour que les variables soient prises en compte.' : '';
 
