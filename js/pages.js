@@ -10,7 +10,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- scroll fluide ---- */
-  const lenis = new Lenis({ lerp: reduce ? 1 : 0.065, wheelMultiplier: 0.9 });
+  const lenis = new Lenis({ lerp: reduce ? 1 : 0.075, wheelMultiplier: 0.95 });
   window.lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));

@@ -470,3 +470,4 @@ html.pt-on .loader{display:none}
 }
 .hero__bottom{justify-content:flex-start}
 .hero__info{align-items:flex-start;text-align:left}
+html,body{overscroll-behavior-x:none}
