@@ -4,114 +4,200 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Admin — Prospection</title>
+<title>Prospection — Admin</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <style>
 @font-face{font-family:"Supply";src:url(fonts/supply-sans-regular.woff2) format("woff2")}
 @font-face{font-family:"SupplyMono";src:url(fonts/supply-mono-regular.woff2) format("woff2")}
-:root{--dark:#151515;--card:#1e1e1e;--line:#2c2c2c;--muted:#8d8d8d;--blue:#004DFF;--white:#f4f4f4}
+:root{--bg:#0f0f10;--panel:#17171a;--panel2:#1d1d21;--line:#2a2a2f;--muted:#8b8b93;--text:#f2f2f4;--blue:#004DFF;--blue2:#3d78ff;
+  --todo:#8b8b93;--call:#f0b429;--again:#b48cff;--yes:#2fbf71;--client:#3d78ff;--no:#e5544b}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--dark);color:var(--white);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-h1,h2,.btn,.chip,th{font-family:"Supply",system-ui,sans-serif;letter-spacing:.02em}
-.mono{font-family:"SupplyMono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+html,body{background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.disp{font-family:"Supply",system-ui,sans-serif;letter-spacing:.01em}
+.mono{font-family:"SupplyMono",ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 a{color:inherit}
-.wrap{padding:28px 32px 80px;max-width:1700px;margin:0 auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
-header h1{font-size:30px;font-weight:400}
-.btn{border:1px solid var(--white);background:none;color:var(--white);padding:10px 18px;border-radius:10px;font-size:15px;cursor:pointer}
-.btn--blue{background:var(--blue);border-color:var(--blue)}
-.btn:disabled{opacity:.4;cursor:default}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:18px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.row + .row{margin-top:14px}
-.chip{border:1px solid var(--line);background:#191919;color:var(--white);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:14px;user-select:none}
+
+/* ---------- connexion ---------- */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:36px 32px}
+.login-card img{height:34px;margin-bottom:28px}
+.login-card h1{font-size:30px;font-weight:400;margin:6px 0 24px}
+.login-card form{display:flex;flex-direction:column;gap:10px}
+.err{color:#ff8a82;min-height:20px;margin-top:6px;font-size:13px}
+
+/* ---------- structure ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:14px 24px;background:rgba(15,15,16,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top img{height:26px}
+.top h1{font-size:22px;font-weight:400}
+.kpis{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.kpi{display:flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;color:var(--muted)}
+.kpi b{color:var(--text);font-family:"Supply";font-weight:400;font-size:16px}
+.kpi i{width:7px;height:7px;border-radius:50%;display:inline-block;transform:translateY(-1px)}
+.layout{display:grid;grid-template-columns:330px minmax(0,1fr);gap:20px;padding:20px 24px 60px;align-items:start}
+.side{position:sticky;top:76px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 96px);overflow:auto;padding-bottom:4px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.box h2{font-size:15px;font-weight:400;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.links{display:flex;gap:10px}
+.links button{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.links button:hover{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;user-select:none;font-size:13px;transition:background .15s,border-color .15s}
+.chip:hover{border-color:#44444b}
 .chip input{display:none}
-.chip:has(input:checked){background:var(--blue);border-color:var(--blue)}
-.lab{width:110px;flex:none}
-input[type=text],input[type=password],select,textarea{background:#141414;border:1px solid var(--line);color:var(--white);border-radius:8px;padding:8px 10px;font:inherit}
-input[type=text]:focus,input[type=password]:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
-.status{margin-top:14px;min-height:20px}
-.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
-.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
-.tools .count{margin-left:auto}
-.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:72vh}
-table{border-collapse:collapse;width:100%;min-width:1250px}
-th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{position:sticky;top:0;background:#1b1b1b;font-weight:400;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;z-index:1}
-th.sorted{color:var(--white)}
-tr:hover td{background:#1a1a1a}
-td.name{font-weight:600;min-width:200px}
-td .sub{color:var(--muted);font-size:12px;font-weight:400}
-td.phone a{font-weight:600;white-space:nowrap;text-decoration:none;color:#9db8ff}
-td input[type=text]{width:100%;min-width:170px}
-td textarea{width:100%;min-width:200px;min-height:34px;resize:vertical}
-select.st{min-width:140px}
-tr[data-st="appele"] td:first-child{box-shadow:inset 3px 0 #f0b429}
-tr[data-st="interesse"] td:first-child{box-shadow:inset 3px 0 #2fbf71}
-tr[data-st="pas"] td{opacity:.45}
-tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
-.empty{padding:40px;text-align:center;color:var(--muted)}
-#login{max-width:380px;margin:18vh auto 0}
-#login h1{font-size:34px;margin-bottom:6px}
-#login form{display:flex;gap:8px;margin-top:22px}
-#login input{flex:1}
-.err{color:#ff7b7b;margin-top:10px;min-height:20px}
-.note{color:var(--muted);font-size:12.5px;margin-top:12px;max-width:900px}
-.errbox{margin-top:14px;border:1px solid #6b2a2a;background:#2a1515;color:#ffb3b3;border-radius:10px;padding:12px 14px;font-size:13px;white-space:pre-line}
+.chip:has(input:checked){background:var(--blue);border-color:var(--blue);color:#fff}
+.hint{color:var(--muted);font-size:12px;margin-top:10px;line-height:1.5}
+.input{width:100%;background:#111113;border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;transition:border-color .15s}
+.input:focus{border-color:var(--blue2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 16px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-family:"Supply";font-size:15px;transition:background .15s,opacity .15s}
+.btn:hover{background:#26262b}
+.btn--blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn--blue:hover{background:var(--blue2)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn--ghost{background:none}
+.run{display:flex;flex-direction:column;gap:10px}
+.run .row{display:flex;gap:8px}
+.run .row .btn{flex:1;white-space:nowrap}
+.progress{height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--blue2);transition:width .3s}
+.status{font-size:13px;color:var(--muted);min-height:18px}
+.status b{color:var(--text);font-weight:600}
+.errbox{border:1px solid #5a2622;background:#24120f;color:#ffb1aa;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.5}
+.errbox summary{cursor:pointer;font-weight:600}
+.errbox p{margin-top:8px;white-space:pre-line}
+
+/* ---------- barre d'outils ---------- */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.search{position:relative;flex:1;min-width:220px;max-width:360px}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+.search .input{padding-left:36px}
+.tabs{display:flex;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px;flex-wrap:wrap}
+.tab{border:0;background:none;padding:7px 11px;border-radius:9px;cursor:pointer;color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px}
+.tab:hover{color:var(--text)}
+.tab.on{background:var(--panel2);color:var(--text)}
+.tab small{font-size:11px;opacity:.7}
+.toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;cursor:pointer;margin-left:auto}
+.toggle input{accent-color:var(--blue)}
+
+/* ---------- tableau ---------- */
+.table{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.thead,.tr{display:grid;grid-template-columns:minmax(220px,2.2fr) 140px 120px 170px 150px minmax(180px,1.6fr) 44px;align-items:center;gap:14px;padding:0 18px}
+.thead{height:44px;border-bottom:1px solid var(--line);background:var(--panel2)}
+.thead button{background:none;border:0;color:var(--muted);font-size:12px;text-align:left;cursor:pointer;display:flex;align-items:center;gap:4px;padding:0}
+.thead button.on{color:var(--text)}
+.tr{min-height:68px;border-bottom:1px solid var(--line);transition:background .12s;position:relative}
+.tr:last-child{border-bottom:0}
+.tr:hover{background:#1b1b1f}
+.tr::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--c,transparent)}
+.tr[data-st="pas"]{opacity:.5}
+.name{font-weight:600;line-height:1.3}
+.addr{color:var(--muted);font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:12px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.city{color:#d0d0d6;font-size:13px}
+.phone{display:flex;align-items:center;gap:6px}
+.phone a{font-weight:600;color:#a9c1ff;text-decoration:none;white-space:nowrap}
+.phone a:hover{text-decoration:underline}
+.icon{width:30px;height:30px;border-radius:8px;border:1px solid transparent;background:none;display:grid;place-items:center;cursor:pointer;color:var(--muted);flex:none}
+.icon:hover{background:var(--panel2);border-color:var(--line);color:var(--text)}
+.st{appearance:none;-webkit-appearance:none;width:100%;border-radius:999px;padding:6px 28px 6px 12px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);background:color-mix(in srgb,var(--c) 16%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23aaa' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 11px center;color:var(--text);outline:none}
+.st option{background:#1d1d21;color:var(--text)}
+.note{width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:7px 9px;color:var(--text);outline:none;transition:border-color .15s,background .15s}
+.note:hover{border-color:var(--line)}
+.note:focus{border-color:var(--blue2);background:#111113}
+.note::placeholder{color:#55555c}
+.empty{padding:70px 24px;text-align:center;color:var(--muted)}
+.empty .disp{font-size:22px;color:var(--text);margin-bottom:6px}
+.more{display:flex;justify-content:center;padding:14px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#26262b;border:1px solid var(--line);padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+@media (max-width:1100px){
+  .layout{grid-template-columns:1fr}
+  .side{position:static;max-height:none}
+  .kpis .kpi:nth-child(n+4){display:none}
+}
+@media (max-width:860px){
+  .thead{display:none}
+  .tr{grid-template-columns:1fr auto;grid-template-areas:"n n" "t c" "p p" "s s" "o o";gap:8px;padding:14px 16px}
+  .tr > :nth-child(1){grid-area:n}.tr > :nth-child(2){grid-area:t}.tr > :nth-child(3){grid-area:c;text-align:right}
+  .tr > :nth-child(4){grid-area:p}.tr > :nth-child(5){grid-area:s}.tr > :nth-child(6){grid-area:o}.tr > :nth-child(7){position:absolute;top:10px;right:10px}
+  .addr{white-space:normal}
+  .top{padding:12px 16px}.layout{padding:16px}
+  .toggle{margin-left:0}
+  .kpis{display:none}
+  .top{justify-content:space-between}
+}
 </style>
 </head>
 <body>
 
 <div id="login">
-  <p class="mono">Espace privé</p>
-  <h1>Admin — Prospection</h1>
-  <form id="loginForm"><input type="password" id="pw" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn btn--blue">Entrer</button></form>
-  <p class="err" id="loginErr"></p>
+  <div class="login-card">
+    <img src="assets/logo-e.webp" alt="">
+    <p class="mono">Espace privé</p>
+    <h1 class="disp">Prospection</h1>
+    <form id="loginForm">
+      <input class="input" type="password" id="pw" placeholder="Mot de passe" autocomplete="current-password" required>
+      <button class="btn btn--blue">Entrer</button>
+    </form>
+    <p class="err" id="loginErr"></p>
+  </div>
 </div>
 
-<div class="wrap" id="app" hidden>
-  <header>
-    <div><p class="mono">Bordeaux Métropole · entreprises sans site web</p><h1>Prospection</h1></div>
-    <button class="btn" id="logout">Se déconnecter</button>
+<div id="app" hidden>
+  <header class="top">
+    <img src="assets/logo-e.webp" alt="">
+    <h1 class="disp">Prospection</h1>
+    <div class="kpis" id="kpis"></div>
+    <button class="btn btn--ghost" id="logout" style="padding:8px 12px;font-size:13px">Se déconnecter</button>
   </header>
 
-  <section class="panel">
-    <div class="row"><span class="mono lab">Métiers</span><div class="row" id="cats"></div></div>
-    <div class="row"><span class="mono lab">Villes</span><div class="row" id="cities"></div></div>
-    <p class="note" style="margin:6px 0 0 118px">Aucune ville cochée = toute la métropole. La recherche quadrille la zone en petits carrés pour récupérer <b>tous</b> les résultats, pas seulement les 60 premiers.</p>
-    <div class="row"><span class="mono lab">Autre</span><input type="text" id="custom" placeholder="Ex : coiffeur, boulangerie, garage (séparés par des virgules)" style="flex:1;max-width:560px"></div>
-    <div class="row"><span class="mono lab"></span>
-      <button class="btn btn--blue" id="run">Lancer la recherche</button>
-      <button class="btn" id="stop" hidden>Arrêter</button>
-      <span class="mono" id="estimate"></span>
-    </div>
-    <p class="status" id="status"></p>
-    <div class="bar"><i id="prog"></i></div>
-    <div class="errbox" id="errbox" hidden></div>
-  </section>
+  <div class="layout">
+    <aside class="side">
+      <div class="box">
+        <h2 class="disp">Métiers <span class="links"><button data-all="#cats">Tout</button><button data-none="#cats">Aucun</button></span></h2>
+        <div class="chips" id="cats"></div>
+        <input class="input" id="custom" placeholder="Autres : coiffeur, garage…" style="margin-top:12px">
+      </div>
+      <div class="box">
+        <h2 class="disp">Villes <span class="links"><button data-none="#cities">Toutes</button></span></h2>
+        <div class="chips" id="cities"></div>
+        <p class="hint">Aucune ville cochée = toute la métropole. Les villes filtrent le tableau, la recherche couvre toujours toute la zone.</p>
+      </div>
+      <div class="box run">
+        <div class="row">
+          <button class="btn btn--blue" id="run">Rechercher</button>
+          <button class="btn" id="stop" hidden>Arrêter</button>
+        </div>
+        <div class="progress"><i id="prog"></i></div>
+        <p class="status" id="status"></p>
+        <p class="hint" id="estimate" style="margin:0"></p>
+        <details class="errbox" id="errbox" hidden><summary id="errsum"></summary><p id="errtxt"></p></details>
+      </div>
+    </aside>
 
-  <section>
-    <div class="tools">
-      <input type="text" id="filter" placeholder="Filtrer (nom, ville, métier…)" style="width:280px">
-      <select id="fStatus"><option value="">Tous les statuts</option></select>
-      <label class="mono"><input type="checkbox" id="onlyPhone" checked> Avec téléphone</label>
-      <span class="mono count" id="count"></span>
-    </div>
-    <div class="tablewrap">
-      <table>
-        <thead><tr>
-          <th data-k="name">Entreprise</th><th data-k="cat">Métier</th><th data-k="city">Ville</th>
-          <th data-k="phone">Téléphone</th><th data-k="email">Email</th><th data-k="rating">Note</th>
-          <th data-k="st">Statut</th><th data-k="notes">Notes</th><th>Maps</th>
-        </tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
-      <p class="empty" id="empty">Choisis des métiers et des villes, puis lance la recherche.</p>
-    </div>
-    <p class="note">Seules les entreprises <b>sans site web</b> et en activité apparaissent. Google ne fournit pas d'email : complète la colonne quand tu l'obtiens. Tes statuts, emails et notes restent enregistrés dans ce navigateur ; la liste elle-même vient de Google à chaque recherche (comme le demandent ses conditions d'utilisation).</p>
-  </section>
+    <main>
+      <div class="toolbar">
+        <label class="search">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input class="input" id="filter" placeholder="Rechercher une entreprise, une rue…">
+        </label>
+        <div class="tabs" id="tabs"></div>
+        <label class="toggle"><input type="checkbox" id="onlyPhone" checked> Avec téléphone uniquement</label>
+      </div>
+      <div class="table">
+        <div class="thead" id="thead">
+          <button data-k="name">Entreprise</button><button data-k="cat">Métier</button><button data-k="city">Ville</button>
+          <button data-k="phone">Téléphone</button><button data-k="st">Statut</button><button data-k="notes">Notes</button><span></span>
+        </div>
+        <div id="rows"></div>
+        <div class="empty" id="empty"><p class="disp">Aucune entreprise pour l'instant</p><p>Choisis un ou plusieurs métiers à gauche, puis lance la recherche.</p></div>
+        <div class="more" id="more" hidden><button class="btn" id="moreBtn">Afficher plus</button></div>
+      </div>
+    </main>
+  </div>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
 (() => {
@@ -122,28 +208,31 @@ tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
     'Maçon': ['maçon', ''], 'Entreprise de bâtiment': ['entreprise de bâtiment', 'general_contractor'], 'Couvreur': ['couvreur', 'roofing_contractor'],
     'Peintre en bâtiment': ['peintre en bâtiment', 'painter'], 'Menuisier': ['menuisier', ''], 'Restaurant': ['restaurant', 'restaurant'], 'Bar': ['bar', 'bar']
   };
-  const DEFAULT_CATS = ['Électricien', 'Plombier', 'Entreprise de bâtiment', 'Restaurant', 'Bar'];
+  const DEFAULT_CATS = ['Plombier'];
   const CITIES = ['Bordeaux', 'Mérignac', 'Pessac', 'Talence', 'Bègles', 'Le Bouscat', "Villenave-d'Ornon", 'Gradignan', 'Cenon', 'Lormont', 'Bruges', 'Eysines', 'Floirac', 'Blanquefort', 'Saint-Médard-en-Jalles'];
-  const DEFAULT_CITIES = [];
-  // Bordeaux Métropole (sud, ouest, nord, est)
-  const ZONE = { s: 44.73, w: -0.78, n: 44.98, e: -0.42 };
-  const STATUS = { '': 'À contacter', appele: 'Appelé', rappeler: 'À rappeler', interesse: 'Intéressé', client: 'Client', pas: 'Pas intéressé' };
+  const ZONE = { s: 44.73, w: -0.78, n: 44.98, e: -0.42 }; // Bordeaux Métropole
+  const STATUS = { '': ['À contacter', 'var(--todo)'], appele: ['Appelé', 'var(--call)'], rappeler: ['À rappeler', 'var(--again)'], interesse: ['Intéressé', 'var(--yes)'], client: ['Client', 'var(--client)'], pas: ['Pas intéressé', 'var(--no)'] };
+  const PAGE = 150;
+
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 1600); };
 
   let pw = sessionStorage.getItem('adm-pw') || '';
-  const crm = store.get('adm-crm') || {}; // { placeId: { st, email, notes } } : uniquement tes infos à toi
-  const results = new Map();               // placeId -> données Google (en mémoire seulement)
-  let sortK = 'cat', sortDir = 1;
+  const crm = store.get('adm-crm') || {};   // { placeId: { st, notes } } : uniquement tes infos à toi
+  const results = new Map();                // placeId -> données Google (en mémoire seulement)
+  let sortK = 'cat', sortDir = 1, tab = 'all', shown = PAGE;
 
   const call = body => fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, ...body }) })
-    .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(d.error || ('Erreur ' + r.status)), { status: r.status, data: d }); return d; });
+    .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(d.error || ('Erreur ' + r.status)), { status: r.status }); return d; });
 
   // ---------- connexion ----------
   async function enter() {
     $('#loginErr').textContent = '';
-    try { await call({ check: true }); sessionStorage.setItem('adm-pw', pw); $('#login').hidden = true; $('#app').hidden = false; }
+    try { await call({ check: true }); sessionStorage.setItem('adm-pw', pw); $('#login').hidden = true; $('#app').hidden = false; render(); }
     catch (e) { sessionStorage.removeItem('adm-pw'); $('#loginErr').textContent = e.status === 404 ? 'La fonction serveur est introuvable : le site doit être en ligne sur Vercel.' : e.message; }
   }
   $('#loginForm').addEventListener('submit', e => { e.preventDefault(); pw = $('#pw').value; enter(); });
@@ -153,53 +242,62 @@ tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
   // ---------- choix ----------
   const chips = (el, list, on) => { el.innerHTML = list.map(v => `<label class="chip"><input type="checkbox" value="${esc(v)}"${on.includes(v) ? ' checked' : ''}>${esc(v)}</label>`).join(''); };
   chips($('#cats'), Object.keys(CATS), DEFAULT_CATS);
-  chips($('#cities'), CITIES, DEFAULT_CITIES);
-  $('#fStatus').innerHTML += Object.entries(STATUS).map(([k, v]) => `<option value="${k || 'todo'}">${v}</option>`).join('');
-
+  chips($('#cities'), CITIES, []);
+  document.querySelectorAll('[data-all]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll(b.dataset.all + ' input').forEach(i => (i.checked = true)); upd(); }));
+  document.querySelectorAll('[data-none]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll(b.dataset.none + ' input').forEach(i => (i.checked = false)); upd(); }));
   const picked = sel => [...document.querySelectorAll(sel + ' input:checked')].map(i => i.value);
   const jobs = () => {
     const out = picked('#cats').map(c => ({ label: c, q: CATS[c][0], type: CATS[c][1] }));
     $('#custom').value.split(',').map(t => t.trim()).filter(Boolean).forEach(t => out.push({ label: t.charAt(0).toUpperCase() + t.slice(1), q: t, type: '' }));
     return out;
   };
-  const updEstimate = () => { const n = jobs().length; $('#estimate').textContent = n ? `${n} métier${n > 1 ? 's' : ''} · au moins ${n * 9} requêtes Google, plus là où il y a beaucoup d'entreprises` : ''; };
-  document.addEventListener('change', e => { if (e.target.closest('.panel')) { updEstimate(); render(); } });
-  $('#custom').addEventListener('input', updEstimate); updEstimate();
-
-  const norm = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const errors = new Map();
-  const showErrors = () => {
-    const box = $('#errbox'); box.hidden = !errors.size;
-    box.textContent = [...errors].map(([m, n]) => `${n} × ${m}`).join('\n') + (errors.size ? '\n\n' + hint([...errors.keys()].join(' ')) : '');
+  const upd = () => {
+    const n = jobs().length;
+    $('#estimate').textContent = n ? `${n} métier${n > 1 ? 's' : ''} · environ ${n * 9} à ${n * 60} requêtes Google selon la densité` : 'Choisis au moins un métier.';
+    shown = PAGE; render();
   };
-  const hint = m => /referer|referrer|API_KEY_HTTP_REFERRER/i.test(m) ? 'Ta clé est limitée à des sites web : la recherche se fait côté serveur, sans site d’origine. Dans Google Cloud → Identifiants → ta clé, mets « Restrictions relatives aux applications » sur « Aucune » (garde la restriction d’API sur Places API (New)).'
-    : /not been used|disabled|SERVICE_DISABLED/i.test(m) ? 'Active « Places API (New) » dans Google Cloud (API et services → Bibliothèque), attends 2 minutes puis relance.'
-    : /API key not valid|API_KEY_INVALID/i.test(m) ? 'La clé dans Vercel est incorrecte : vérifie GOOGLE_PLACES_KEY (sans espace ni guillemets), puis redéploie.'
-    : /billing|BILLING/i.test(m) ? 'Google demande un compte de facturation actif sur ce projet Cloud.'
-    : /does not have permission|PERMISSION_DENIED/i.test(m) ? 'Google refuse la clé pour Places API (New). Vérifie dans Google Cloud : 1) API et services → Bibliothèque → « Places API (New) » est bien ACTIVÉE (l’ancienne « Places API » ne suffit pas) ; 2) la clé est dans ce même projet ; 3) dans la clé, « Restrictions d’API » inclut « Places API (New) » ; 4) un compte de facturation est associé au projet. Attends 2–5 minutes après un changement.'
-    : /blocked|API_KEY_SERVICE_BLOCKED|restrict/i.test(m) ? 'La clé n’autorise pas cette API : dans ses « Restrictions d’API », coche « Places API (New) ».'
-    : /manquantes/i.test(m) ? 'Dans Vercel : Deployments → ⋯ → Redeploy, pour que les variables soient prises en compte.' : '';
+  document.querySelector('.side').addEventListener('change', upd);
+  $('#custom').addEventListener('input', upd); upd();
 
-  let stopped = false, reqs = 0, found = 0, withSite = 0;
-  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  // ---------- erreurs (seulement celles qui persistent après les nouveaux essais) ----------
+  const errors = new Map();
+  const hint = m => /referer|referrer/i.test(m) ? 'Ta clé est limitée à des sites web : mets « Restrictions relatives aux applications » sur « Aucune » dans Google Cloud.'
+    : /not been used|disabled|SERVICE_DISABLED/i.test(m) ? 'Active « Places API (New) » dans Google Cloud, attends 2 minutes puis relance.'
+    : /API key not valid|API_KEY_INVALID/i.test(m) ? 'La clé GOOGLE_PLACES_KEY dans Vercel est incorrecte, puis redéploie.'
+    : /billing|BILLING|does not have permission|PERMISSION_DENIED/i.test(m) ? 'Google a refusé cette requête (facturation, API ou clé). Si ça arrive rarement, c’est passager : relance simplement. Si tout échoue, vérifie la facturation et Places API (New) dans Google Cloud.'
+    : /manquantes/i.test(m) ? 'Dans Vercel : Deployments → ⋯ → Redeploy.' : 'Relance la recherche ; si ça persiste, envoie ce message à Claude.';
+  const showErrors = () => {
+    const n = [...errors.values()].reduce((a, b) => a + b, 0);
+    $('#errbox').hidden = !n;
+    if (!n) return;
+    $('#errsum').textContent = `${n} requête${n > 1 ? 's' : ''} refusée${n > 1 ? 's' : ''} par Google`;
+    $('#errtxt').textContent = [...errors].map(([m, k]) => `${k} × ${m}`).join('\n') + '\n\n' + hint([...errors.keys()].join(' '));
+  };
+
+  // ---------- recherche ----------
+  let stopped = false, reqs = 0, found = 0, withSite = 0, okReqs = 0;
   const split = r => { const mx = (r.s + r.n) / 2, my = (r.w + r.e) / 2; return [{ s: r.s, w: r.w, n: mx, e: my }, { s: r.s, w: my, n: mx, e: r.e }, { s: mx, w: r.w, n: r.n, e: my }, { s: mx, w: my, n: r.n, e: r.e }]; };
   const grid = (r, k) => { const out = [], dy = (r.n - r.s) / k, dx = (r.e - r.w) / k; for (let i = 0; i < k; i++) for (let j = 0; j < k; j++) out.push({ s: r.s + i * dy, w: r.w + j * dx, n: r.s + (i + 1) * dy, e: r.w + (j + 1) * dx }); return out; };
 
-  // une case : jusqu'à 3 pages (60 résultats, limite Google) ; si elle est pleine, on la coupe en 4 et on recommence dedans
+  async function request(body) {
+    for (let tries = 0; tries < 3; tries++) {
+      if (stopped) return null;
+      try { reqs++; const d = await call(body); okReqs++; return d; }
+      catch (e) {
+        if (e.status === 401) { sessionStorage.removeItem('adm-pw'); location.reload(); return null; }
+        if (tries === 2 || e.status === 400 || e.status === 500) { errors.set(e.message, (errors.get(e.message) || 0) + 1); showErrors(); return null; }
+        await sleep(1500 * (tries + 1)); // refus passager : on réessaie
+      }
+    }
+    return null;
+  }
+
+  // une case : jusqu'à 3 pages (60 résultats, limite Google) ; si elle est pleine, on la coupe en 4
   async function scan(job, rect, depth) {
     let token = null, n = 0, pages = 0;
     do {
-      if (stopped) return;
-      let d;
-      for (let tries = 0; ; tries++) {
-        try { reqs++; d = await call({ query: job.q, type: job.type, rect, pageToken: token }); break; }
-        catch (e) {
-          if (e.status === 401) { sessionStorage.removeItem('adm-pw'); location.reload(); return; }
-          errors.set(e.message, (errors.get(e.message) || 0) + 1); showErrors();
-          if (tries >= 1 || e.status === 400 || e.status === 500) return;
-          await sleep(1500);
-        }
-      }
+      const d = await request({ query: job.q, type: job.type, rect, pageToken: token });
+      if (!d) return;
       n += d.count; pages++; token = d.next;
       d.places.forEach(p => {
         if (p.website) { withSite++; return; }
@@ -207,69 +305,84 @@ tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
         const city = (p.address || '').match(/\d{5}\s+([^,]+)/)?.[1]?.trim() || '';
         results.set(p.id, { ...p, cat: job.label, city }); found++;
       });
-      $('#status').textContent = `${job.label} : ${found} entreprise${found > 1 ? 's' : ''} sans site trouvée${found > 1 ? 's' : ''} · ${reqs} requêtes`;
+      $('#status').innerHTML = `<b>${esc(job.label)}</b> · ${found} sans site trouvée${found > 1 ? 's' : ''} · ${reqs} requêtes`;
       render();
       if (token) await sleep(250);
-    } while (token && pages < 3);
-    if (n >= 60 && depth < 5) for (const sub of split(rect)) await scan(job, sub, depth + 1);
+    } while (token && pages < 3 && !stopped);
+    if (n >= 60 && depth < 5 && !stopped) for (const sub of split(rect)) await scan(job, sub, depth + 1);
   }
 
   $('#run').addEventListener('click', async () => {
-    const list = jobs(); if (!list.length) { $('#status').textContent = 'Choisis au moins un métier.'; return; }
-    stopped = false; reqs = 0; found = 0; withSite = 0; errors.clear(); showErrors();
+    const list = jobs(); if (!list.length) { toast('Choisis au moins un métier'); return; }
+    stopped = false; reqs = 0; okReqs = 0; found = 0; withSite = 0; errors.clear(); showErrors();
     $('#run').disabled = true; $('#stop').hidden = false;
     const cells = grid(ZONE, 3);
     for (let i = 0; i < list.length && !stopped; i++) {
       for (let c = 0; c < cells.length && !stopped; c++) {
         $('#prog').style.width = ((i + c / cells.length) / list.length * 100) + '%';
         await scan(list[i], cells[c], 0);
-        if (errors.size && !found && reqs >= 3) { stopped = true; break; } // tout est refusé : inutile de consommer plus
+        if (errors.size && !okReqs && reqs >= 3) { stopped = true; break; } // tout est refusé : inutile de continuer
       }
     }
     $('#prog').style.width = '100%';
-    $('#status').textContent = `${stopped ? 'Arrêté' : 'Terminé'} : ${found} entreprise${found > 1 ? 's' : ''} sans site · ${withSite} avec un site écartée${withSite > 1 ? 's' : ''} · ${reqs} requêtes Google${errors.size ? ' · voir les erreurs ci-dessous' : ''}.`;
+    $('#status').innerHTML = `${stopped ? 'Arrêté' : 'Terminé'} · <b>${found}</b> entreprise${found > 1 ? 's' : ''} sans site · ${withSite} avec site écartée${withSite > 1 ? 's' : ''} · ${reqs} requêtes`;
     $('#run').disabled = false; $('#stop').hidden = true;
   });
   $('#stop').addEventListener('click', () => { stopped = true; });
 
   // ---------- tableau ----------
-  const val = (p, k) => k === 'st' ? (crm[p.id]?.st || '') : k === 'email' || k === 'notes' ? (crm[p.id]?.[k] || '') : (p[k] ?? '');
-  function render() {
-    const f = $('#filter').value.toLowerCase().trim(), fs = $('#fStatus').value, onlyPhone = $('#onlyPhone').checked;
-    const towns = picked('#cities').map(norm);
-    let rows = [...results.values()].filter(p => {
+  const stOf = p => crm[p.id]?.st || '';
+  const val = (p, k) => k === 'st' ? Object.keys(STATUS).indexOf(stOf(p)) : k === 'notes' ? (crm[p.id]?.notes || '') : (p[k] ?? '');
+  function base() {
+    const f = norm($('#filter').value.trim()), onlyPhone = $('#onlyPhone').checked, towns = picked('#cities').map(norm);
+    return [...results.values()].filter(p => {
       if (onlyPhone && !p.phone) return false;
       if (towns.length && !towns.some(t => norm(p.city) === t || norm(p.address).includes(t))) return false;
-      const st = crm[p.id]?.st || '';
-      if (fs && (fs === 'todo' ? st !== '' : st !== fs)) return false;
-      return !f || [p.name, p.city, p.cat, p.address, p.type].join(' ').toLowerCase().includes(f);
+      return !f || norm([p.name, p.city, p.cat, p.address, p.type, crm[p.id]?.notes].join(' ')).includes(f);
     });
+  }
+  function render() {
+    const all = base();
+    const counts = { all: all.length }; Object.keys(STATUS).forEach(k => (counts[k || 'todo'] = 0));
+    all.forEach(p => counts[stOf(p) || 'todo']++);
+    $('#kpis').innerHTML = [['Entreprises', results.size, 'var(--blue2)'], ['À contacter', counts.todo, STATUS[''][1]], ['Appelés', counts.appele, STATUS.appele[1]], ['Intéressés', counts.interesse, STATUS.interesse[1]], ['Clients', counts.client, STATUS.client[1]]]
+      .map(([l, n, c]) => `<span class="kpi"><i style="background:${c}"></i><b>${n}</b>${l}</span>`).join('');
+    $('#tabs').innerHTML = [['all', 'Tous'], ...Object.entries(STATUS).map(([k, [l]]) => [k || 'todo', l])]
+      .map(([k, l]) => `<button class="tab${tab === k ? ' on' : ''}" data-tab="${k}">${l} <small>${counts[k] ?? 0}</small></button>`).join('');
+    let rows = tab === 'all' ? all : all.filter(p => (stOf(p) || 'todo') === tab);
     rows.sort((a, b) => { const x = val(a, sortK), y = val(b, sortK); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'fr')) * sortDir || String(a.name).localeCompare(String(b.name), 'fr'); });
-    document.querySelectorAll('th[data-k]').forEach(th => th.classList.toggle('sorted', th.dataset.k === sortK));
-    $('#empty').hidden = results.size > 0;
-    $('#count').textContent = results.size ? `${rows.length} affichée${rows.length > 1 ? 's' : ''} sur ${results.size}` : '';
-    $('#rows').innerHTML = rows.map(p => {
-      const c = crm[p.id] || {};
-      return `<tr data-id="${esc(p.id)}" data-st="${esc(c.st || '')}">
-        <td class="name">${esc(p.name)}<div class="sub">${esc(p.address)}</div></td>
-        <td>${esc(p.cat)}${p.type && p.type !== p.cat ? `<div class="sub">${esc(p.type)}</div>` : ''}</td>
-        <td>${esc(p.city)}</td>
-        <td class="phone">${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : '<span class="sub">—</span>'}</td>
-        <td><input type="text" data-f="email" value="${esc(c.email || '')}" placeholder="à compléter"></td>
-        <td>${p.rating ? `${p.rating.toFixed(1)}<div class="sub">${p.reviews} avis</div>` : '<span class="sub">—</span>'}</td>
-        <td><select class="st" data-f="st">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${(c.st || '') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
-        <td><textarea data-f="notes" rows="1" placeholder="Notes">${esc(c.notes || '')}</textarea></td>
-        <td>${p.maps ? `<a href="${esc(p.maps)}" target="_blank" rel="noopener">Ouvrir</a>` : ''}</td>
-      </tr>`;
+    document.querySelectorAll('#thead button').forEach(b => { b.classList.toggle('on', b.dataset.k === sortK); b.textContent = b.textContent.replace(/ [↑↓]$/, '') + (b.dataset.k === sortK ? (sortDir > 0 ? ' ↑' : ' ↓') : ''); });
+    $('#empty').hidden = rows.length > 0;
+    if (results.size && !rows.length) $('#empty').innerHTML = '<p class="disp">Rien avec ces filtres</p><p>Change l’onglet, les villes ou la recherche.</p>';
+    else if (!results.size) $('#empty').innerHTML = '<p class="disp">Aucune entreprise pour l\'instant</p><p>Choisis un ou plusieurs métiers à gauche, puis lance la recherche.</p>';
+    $('#more').hidden = rows.length <= shown;
+    $('#rows').innerHTML = rows.slice(0, shown).map(p => {
+      const st = stOf(p), [, color] = STATUS[st];
+      return `<div class="tr" data-id="${esc(p.id)}" data-st="${esc(st)}" style="--c:${color}">
+        <div><div class="name">${esc(p.name)}</div><div class="addr" title="${esc(p.address)}">${esc(p.address)}</div></div>
+        <div><span class="tag" title="${esc(p.type || p.cat)}">${esc(p.cat)}</span></div>
+        <div class="city">${esc(p.city) || '—'}</div>
+        <div class="phone">${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a><button class="icon" data-copy="${esc(p.phone)}" title="Copier le numéro" aria-label="Copier le numéro"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>` : '<span class="addr">Pas de numéro</span>'}</div>
+        <div><select class="st" data-f="st" style="--c:${color}" aria-label="Statut">${Object.entries(STATUS).map(([k, [l]]) => `<option value="${k}"${st === k ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+        <div><input class="note" data-f="notes" value="${esc(crm[p.id]?.notes || '')}" placeholder="Ajouter une note…" aria-label="Notes"></div>
+        <div>${p.maps ? `<a class="icon" href="${esc(p.maps)}" target="_blank" rel="noopener" title="Ouvrir dans Google Maps" aria-label="Ouvrir dans Google Maps"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></a>` : ''}</div>
+      </div>`;
     }).join('');
   }
   $('#rows').addEventListener('change', e => {
-    const tr = e.target.closest('tr'), f = e.target.dataset.f; if (!tr || !f) return;
+    const tr = e.target.closest('.tr'), f = e.target.dataset.f; if (!tr || !f) return;
     const id = tr.dataset.id; crm[id] = { ...(crm[id] || {}), [f]: e.target.value.trim() }; store.set('adm-crm', crm);
-    if (f === 'st') tr.dataset.st = e.target.value;
+    if (f === 'st') { render(); toast('Statut enregistré'); } else toast('Note enregistrée');
   });
-  document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : 1; sortK = k; render(); }));
-  ['#filter', '#fStatus', '#onlyPhone'].forEach(s => $(s).addEventListener('input', render));
+  $('#rows').addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    navigator.clipboard?.writeText(b.dataset.copy).then(() => toast('Numéro copié'), () => toast('Copie impossible'));
+  });
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; shown = PAGE; render(); } });
+  $('#thead').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; sortDir = sortK === b.dataset.k ? -sortDir : 1; sortK = b.dataset.k; render(); });
+  $('#filter').addEventListener('input', () => { shown = PAGE; render(); });
+  $('#onlyPhone').addEventListener('change', () => { shown = PAGE; render(); });
+  $('#moreBtn').addEventListener('click', () => { shown += PAGE; render(); });
 })();
 </script>
 </body>
