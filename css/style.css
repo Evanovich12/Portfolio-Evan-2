@@ -347,7 +347,7 @@ ul{list-style:none}
 .logo-img{display:block;height:4.4rem;width:auto;transition:filter .4s}
 .header.is-on-light .logo-img{filter:invert(1) brightness(.12)}
 .pill--logo{transition:color .4s,background .4s}
-.pill--logo:hover .logo-img{transform:rotate(-6deg) scale(1.06)}
+.pill--logo:hover .logo-img{transform:scale(1.06)}
 .logo-img{transition:filter .4s,transform .6s var(--ease)}
 
 /* logiciels : icônes grises, au survol bloc noir + icône blanche */
@@ -363,7 +363,7 @@ ul{list-style:none}
 .pill--contact:hover{color:var(--dark)}
 .pill--contact:hover::before{transform:translateY(0)}
 .pill--contact img{transition:transform .55s var(--ease)}
-.pill--contact:hover img{transform:scale(1.08) rotate(-3deg)}
+.pill--contact:hover img{transform:scale(1.08)}
 .pill--contact span::after{content:" →";display:inline-block;max-width:0;overflow:hidden;vertical-align:bottom;white-space:pre;transition:max-width .45s var(--ease)}
 .pill--contact:hover span::after{max-width:3ch}
 .header.is-on-light .pill--contact::before{background:var(--dark)}

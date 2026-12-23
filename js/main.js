@@ -474,6 +474,11 @@
     onEnter: () => $$('.r-card [data-count]').forEach(el => countUp(el))
   });
 
+  // léger arrêt sur les avis avant d'arriver au footer
+  gsap.matchMedia().add('(min-width: 901px)', () => {
+    ScrollTrigger.create({ trigger: '.reviews', pin: true, start: 'bottom bottom', end: '+=35%', pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true });
+  });
+
   /* =========================================================
      9. FOOTER
      ========================================================= */
