@@ -544,7 +544,7 @@
       brand: '<img src="assets/projets/logo-nightpass.webp" alt="NightPass">',
       quote: "“Evan a fait preuve d'un sens aigu de l'esthétique et d'une réelle capacité à traduire l'identité visuelle de NightPass en supports cohérents et impactants”",
       stats: [['+', 10, ''], ['+', 45, '%'], ['+', 15, '%']] },
-    { img: 'assets/temoin-2.webp', name: 'Baptiste Gomard', role: 'CEO, Wevos Agency',
+    { img: 'assets/temoin-2.webp', name: 'Matheo Gomez', role: 'CEO, Wevos Agency',
       brand: '<p class="r-card__brand">Wevos Agency</p>',
       quote: "“Evan a su concevoir des sites web modernes et impactants, reflétant parfaitement ma vision des choses et l'identité visuelle de Wevos Agency.”",
       stats: [['', 3, '+'], ['+', 25, '%'], ['+', 11, '%']] }

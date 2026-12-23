@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Prospection</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<style>
+@font-face{font-family:"Supply";src:url(fonts/supply-sans-regular.woff2) format("woff2")}
+@font-face{font-family:"SupplyMono";src:url(fonts/supply-mono-regular.woff2) format("woff2")}
+:root{--dark:#151515;--card:#1e1e1e;--line:#2c2c2c;--muted:#8d8d8d;--blue:#004DFF;--white:#f4f4f4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--dark);color:var(--white);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+h1,h2,.btn,.chip,th{font-family:"Supply",system-ui,sans-serif;letter-spacing:.02em}
+.mono{font-family:"SupplyMono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+a{color:inherit}
+.wrap{padding:28px 32px 80px;max-width:1700px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+header h1{font-size:30px;font-weight:400}
+.btn{border:1px solid var(--white);background:none;color:var(--white);padding:10px 18px;border-radius:10px;font-size:15px;cursor:pointer}
+.btn--blue{background:var(--blue);border-color:var(--blue)}
+.btn:disabled{opacity:.4;cursor:default}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:18px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row + .row{margin-top:14px}
+.chip{border:1px solid var(--line);background:#191919;color:var(--white);padding:7px 13px;border-radius:999px;cursor:pointer;font-size:14px;user-select:none}
+.chip input{display:none}
+.chip:has(input:checked){background:var(--blue);border-color:var(--blue)}
+.lab{width:110px;flex:none}
+input[type=text],input[type=password],select,textarea{background:#141414;border:1px solid var(--line);color:var(--white);border-radius:8px;padding:8px 10px;font:inherit}
+input[type=text]:focus,input[type=password]:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.status{margin-top:14px;min-height:20px}
+.bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:var(--blue);transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools .count{margin-left:auto}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:14px;max-height:72vh}
+table{border-collapse:collapse;width:100%;min-width:1250px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:#1b1b1b;font-weight:400;font-size:13px;color:var(--muted);cursor:pointer;white-space:nowrap;z-index:1}
+th.sorted{color:var(--white)}
+tr:hover td{background:#1a1a1a}
+td.name{font-weight:600;min-width:200px}
+td .sub{color:var(--muted);font-size:12px;font-weight:400}
+td.phone a{font-weight:600;white-space:nowrap;text-decoration:none;color:#9db8ff}
+td input[type=text]{width:100%;min-width:170px}
+td textarea{width:100%;min-width:200px;min-height:34px;resize:vertical}
+select.st{min-width:140px}
+tr[data-st="appele"] td:first-child{box-shadow:inset 3px 0 #f0b429}
+tr[data-st="interesse"] td:first-child{box-shadow:inset 3px 0 #2fbf71}
+tr[data-st="pas"] td{opacity:.45}
+tr[data-st="client"] td:first-child{box-shadow:inset 3px 0 var(--blue)}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+#login{max-width:380px;margin:18vh auto 0}
+#login h1{font-size:34px;margin-bottom:6px}
+#login form{display:flex;gap:8px;margin-top:22px}
+#login input{flex:1}
+.err{color:#ff7b7b;margin-top:10px;min-height:20px}
+.note{color:var(--muted);font-size:12.5px;margin-top:12px;max-width:900px}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <p class="mono">Espace privé</p>
+  <h1>Admin — Prospection</h1>
+  <form id="loginForm"><input type="password" id="pw" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn btn--blue">Entrer</button></form>
+  <p class="err" id="loginErr"></p>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <div><p class="mono">Bordeaux Métropole · entreprises sans site web</p><h1>Prospection</h1></div>
+    <button class="btn" id="logout">Se déconnecter</button>
+  </header>
+
+  <section class="panel">
+    <div class="row"><span class="mono lab">Métiers</span><div class="row" id="cats"></div></div>
+    <div class="row"><span class="mono lab">Villes</span><div class="row" id="cities"></div></div>
+    <div class="row"><span class="mono lab">Autre</span><input type="text" id="custom" placeholder="Ex : coiffeur, boulangerie, garage (séparés par des virgules)" style="flex:1;max-width:560px"></div>
+    <div class="row"><span class="mono lab">Profondeur</span>
+      <select id="pages"><option value="1">20 résultats par recherche</option><option value="2">40 résultats par recherche</option><option value="3" selected>60 résultats par recherche</option></select>
+      <button class="btn btn--blue" id="run">Lancer la recherche</button>
+      <span class="mono" id="estimate"></span>
+    </div>
+    <p class="status" id="status"></p>
+    <div class="bar"><i id="prog"></i></div>
+  </section>
+
+  <section>
+    <div class="tools">
+      <input type="text" id="filter" placeholder="Filtrer (nom, ville, métier…)" style="width:280px">
+      <select id="fStatus"><option value="">Tous les statuts</option></select>
+      <label class="mono"><input type="checkbox" id="onlyPhone" checked> Avec téléphone</label>
+      <span class="mono count" id="count"></span>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-k="name">Entreprise</th><th data-k="cat">Métier</th><th data-k="city">Ville</th>
+          <th data-k="phone">Téléphone</th><th data-k="email">Email</th><th data-k="rating">Note</th>
+          <th data-k="st">Statut</th><th data-k="notes">Notes</th><th>Maps</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty">Choisis des métiers et des villes, puis lance la recherche.</p>
+    </div>
+    <p class="note">Seules les entreprises <b>sans site web</b> et en activité apparaissent. Google ne fournit pas d'email : complète la colonne quand tu l'obtiens. Tes statuts, emails et notes restent enregistrés dans ce navigateur ; la liste elle-même vient de Google à chaque recherche (comme le demandent ses conditions d'utilisation).</p>
+  </section>
+</div>
+
+<script>
+(() => {
+  const API = '/api/places';
+  const CATS = { 'Électricien': 'électricien', 'Plombier': 'plombier', 'Chauffagiste': 'chauffagiste', 'Maçon': 'maçon', 'Entreprise de bâtiment': 'entreprise de bâtiment', 'Peintre en bâtiment': 'peintre en bâtiment', 'Menuisier': 'menuisier', 'Restaurant': 'restaurant', 'Bar': 'bar' };
+  const DEFAULT_CATS = ['Électricien', 'Plombier', 'Entreprise de bâtiment', 'Restaurant', 'Bar'];
+  const CITIES = ['Bordeaux', 'Mérignac', 'Pessac', 'Talence', 'Bègles', 'Le Bouscat', "Villenave-d'Ornon", 'Gradignan', 'Cenon', 'Lormont', 'Bruges', 'Eysines', 'Floirac', 'Blanquefort', 'Saint-Médard-en-Jalles'];
+  const DEFAULT_CITIES = ['Bordeaux'];
+  const STATUS = { '': 'À contacter', appele: 'Appelé', rappeler: 'À rappeler', interesse: 'Intéressé', client: 'Client', pas: 'Pas intéressé' };
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+  let pw = sessionStorage.getItem('adm-pw') || '';
+  const crm = store.get('adm-crm') || {}; // { placeId: { st, email, notes } } : uniquement tes infos à toi
+  const results = new Map();               // placeId -> données Google (en mémoire seulement)
+  let sortK = 'cat', sortDir = 1;
+
+  const call = body => fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw, ...body }) })
+    .then(async r => { const d = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(d.error || ('Erreur ' + r.status)), { status: r.status, data: d }); return d; });
+
+  // ---------- connexion ----------
+  async function enter() {
+    $('#loginErr').textContent = '';
+    try { await call({ check: true }); sessionStorage.setItem('adm-pw', pw); $('#login').hidden = true; $('#app').hidden = false; }
+    catch (e) { sessionStorage.removeItem('adm-pw'); $('#loginErr').textContent = e.status === 404 ? 'La fonction serveur est introuvable : le site doit être en ligne sur Vercel.' : e.message; }
+  }
+  $('#loginForm').addEventListener('submit', e => { e.preventDefault(); pw = $('#pw').value; enter(); });
+  $('#logout').addEventListener('click', () => { sessionStorage.removeItem('adm-pw'); location.reload(); });
+  if (pw) enter();
+
+  // ---------- choix ----------
+  const chips = (el, list, on) => { el.innerHTML = list.map(v => `<label class="chip"><input type="checkbox" value="${esc(v)}"${on.includes(v) ? ' checked' : ''}>${esc(v)}</label>`).join(''); };
+  chips($('#cats'), Object.keys(CATS), DEFAULT_CATS);
+  chips($('#cities'), CITIES, DEFAULT_CITIES);
+  $('#fStatus').innerHTML += Object.entries(STATUS).map(([k, v]) => `<option value="${k || 'todo'}">${v}</option>`).join('');
+
+  const picked = sel => [...document.querySelectorAll(sel + ' input:checked')].map(i => i.value);
+  const jobs = () => {
+    const cats = picked('#cats').map(c => [c, CATS[c]]);
+    $('#custom').value.split(',').map(s => s.trim()).filter(Boolean).forEach(s => cats.push([s.charAt(0).toUpperCase() + s.slice(1), s]));
+    const out = []; cats.forEach(([label, q]) => picked('#cities').forEach(city => out.push({ label, city, q: `${q} ${city}` })));
+    return out;
+  };
+  const updEstimate = () => { const n = jobs().length, p = +$('#pages').value; $('#estimate').textContent = n ? `${n} recherche${n > 1 ? 's' : ''} · jusqu'à ${n * p} requêtes Google` : ''; };
+  document.addEventListener('change', e => { if (e.target.closest('.panel')) updEstimate(); });
+  $('#custom').addEventListener('input', updEstimate); updEstimate();
+
+  // ---------- recherche ----------
+  $('#run').addEventListener('click', async () => {
+    const list = jobs(); if (!list.length) { $('#status').textContent = 'Choisis au moins un métier et une ville.'; return; }
+    $('#run').disabled = true; let found = 0, withSite = 0, errors = 0;
+    for (let i = 0; i < list.length; i++) {
+      const j = list[i];
+      $('#status').textContent = `Recherche ${i + 1}/${list.length} : ${j.label} à ${j.city}…`;
+      $('#prog').style.width = (i / list.length * 100) + '%';
+      try {
+        const d = await call({ query: j.q, pages: +$('#pages').value });
+        d.places.forEach(p => {
+          if (p.website) { withSite++; return; }
+          const city = (p.address || '').match(/\d{5}\s+([^,]+)/)?.[1]?.trim() || j.city;
+          if (!results.has(p.id)) { results.set(p.id, { ...p, cat: j.label, city }); found++; }
+        });
+      } catch (e) {
+        errors++; $('#status').textContent = `Erreur sur « ${j.q} » : ${e.message}`;
+        if (e.status === 401) { sessionStorage.removeItem('adm-pw'); location.reload(); return; }
+        await new Promise(r => setTimeout(r, 1200));
+      }
+      render();
+    }
+    $('#prog').style.width = '100%';
+    $('#status').textContent = `Terminé : ${found} nouvelle${found > 1 ? 's' : ''} entreprise${found > 1 ? 's' : ''} sans site (${withSite} avec un site écartées)${errors ? ` · ${errors} erreur${errors > 1 ? 's' : ''}` : ''}.`;
+    $('#run').disabled = false;
+  });
+
+  // ---------- tableau ----------
+  const val = (p, k) => k === 'st' ? (crm[p.id]?.st || '') : k === 'email' || k === 'notes' ? (crm[p.id]?.[k] || '') : (p[k] ?? '');
+  function render() {
+    const f = $('#filter').value.toLowerCase().trim(), fs = $('#fStatus').value, onlyPhone = $('#onlyPhone').checked;
+    let rows = [...results.values()].filter(p => {
+      if (onlyPhone && !p.phone) return false;
+      const st = crm[p.id]?.st || '';
+      if (fs && (fs === 'todo' ? st !== '' : st !== fs)) return false;
+      return !f || [p.name, p.city, p.cat, p.address, p.type].join(' ').toLowerCase().includes(f);
+    });
+    rows.sort((a, b) => { const x = val(a, sortK), y = val(b, sortK); return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y), 'fr')) * sortDir || String(a.name).localeCompare(String(b.name), 'fr'); });
+    document.querySelectorAll('th[data-k]').forEach(th => th.classList.toggle('sorted', th.dataset.k === sortK));
+    $('#empty').hidden = results.size > 0;
+    $('#count').textContent = results.size ? `${rows.length} affichée${rows.length > 1 ? 's' : ''} sur ${results.size}` : '';
+    $('#rows').innerHTML = rows.map(p => {
+      const c = crm[p.id] || {};
+      return `<tr data-id="${esc(p.id)}" data-st="${esc(c.st || '')}">
+        <td class="name">${esc(p.name)}<div class="sub">${esc(p.address)}</div></td>
+        <td>${esc(p.cat)}${p.type && p.type !== p.cat ? `<div class="sub">${esc(p.type)}</div>` : ''}</td>
+        <td>${esc(p.city)}</td>
+        <td class="phone">${p.phone ? `<a href="tel:${esc(p.phone.replace(/\s/g, ''))}">${esc(p.phone)}</a>` : '<span class="sub">—</span>'}</td>
+        <td><input type="text" data-f="email" value="${esc(c.email || '')}" placeholder="à compléter"></td>
+        <td>${p.rating ? `${p.rating.toFixed(1)}<div class="sub">${p.reviews} avis</div>` : '<span class="sub">—</span>'}</td>
+        <td><select class="st" data-f="st">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}"${(c.st || '') === k ? ' selected' : ''}>${v}</option>`).join('')}</select></td>
+        <td><textarea data-f="notes" rows="1" placeholder="Notes">${esc(c.notes || '')}</textarea></td>
+        <td>${p.maps ? `<a href="${esc(p.maps)}" target="_blank" rel="noopener">Ouvrir</a>` : ''}</td>
+      </tr>`;
+    }).join('');
+  }
+  $('#rows').addEventListener('change', e => {
+    const tr = e.target.closest('tr'), f = e.target.dataset.f; if (!tr || !f) return;
+    const id = tr.dataset.id; crm[id] = { ...(crm[id] || {}), [f]: e.target.value.trim() }; store.set('adm-crm', crm);
+    if (f === 'st') tr.dataset.st = e.target.value;
+  });
+  document.querySelectorAll('th[data-k]').forEach(th => th.addEventListener('click', () => { const k = th.dataset.k; sortDir = sortK === k ? -sortDir : 1; sortK = k; render(); }));
+  ['#filter', '#fStatus', '#onlyPhone'].forEach(s => $(s).addEventListener('input', render));
+})();
+</script>
+</body>
+</html>
