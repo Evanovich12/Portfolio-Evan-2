@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/pages.css">
-<script>try{if(sessionStorage.getItem('pt')==='1')document.documentElement.classList.add('pt-on')}catch(e){}</script>
+<script>try{var nv=performance.getEntriesByType('navigation')[0];if(sessionStorage.getItem('pt')==='1'||(nv&&nv.type==='back_forward'))document.documentElement.classList.add('pt-on');if(nv&&nv.type==='back_forward')document.documentElement.classList.add('is-back');history.scrollRestoration='manual'}catch(e){}</script>
 </head>
 <body class="subpage is-light">
 <a class="skip" href="#main">Aller au contenu</a>

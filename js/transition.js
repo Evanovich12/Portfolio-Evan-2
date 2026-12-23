@@ -36,7 +36,12 @@
     go(url.href);
   }, true);
 
+  const KEY = 'scroll:' + location.pathname;
+  const remember = () => { try { sessionStorage.setItem(KEY, String(Math.round(window.scrollY))); } catch (e) {} };
+  addEventListener('pagehide', remember);
+
   function go(href) {
+    remember();
     try { sessionStorage.setItem('pt', '1'); } catch (e) {}
     pt.style.pointerEvents = 'auto';
     set('inset(100% 0 0 0)');
@@ -74,4 +79,20 @@
     const a = e.target.closest('a[data-goto]');
     if (a) try { sessionStorage.setItem('goto', a.dataset.goto); } catch (err) {}
   }, true);
+})();
+
+/* retour arrière : on revient exactement où on était sur la page */
+(() => {
+  const html = document.documentElement;
+  if (!html.classList.contains('is-back')) return;
+  let y = 0;
+  try { y = parseInt(sessionStorage.getItem('scroll:' + location.pathname), 10) || 0; } catch (e) {}
+  if (!y) return;
+  const restore = () => {
+    if (window.ScrollTrigger) ScrollTrigger.refresh();
+    if (window.lenis) window.lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+    if (window.ScrollTrigger) ScrollTrigger.update();
+  };
+  const run = () => { restore(); setTimeout(restore, 350); };
+  if (document.readyState === 'complete') setTimeout(run, 120); else addEventListener('load', () => setTimeout(run, 120), { once: true });
 })();

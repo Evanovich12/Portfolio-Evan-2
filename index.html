@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="css/style.css">
-<script>try{if(sessionStorage.getItem('pt')==='1')document.documentElement.classList.add('pt-on')}catch(e){}</script>
+<script>try{var nv=performance.getEntriesByType('navigation')[0];if(sessionStorage.getItem('pt')==='1'||(nv&&nv.type==='back_forward'))document.documentElement.classList.add('pt-on');if(nv&&nv.type==='back_forward')document.documentElement.classList.add('is-back');history.scrollRestoration='manual'}catch(e){}</script>
 </head>
 <body class="is-loading">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -152,7 +152,7 @@
     </div>
 
     <div class="skills__grid">
-      <div class="skill js-peel">
+      <div class="skill">
         <div class="skill__card">
           <img class="skill__img" src="assets/projets/skill-1.webp" alt="">
           <div class="skill__body">
@@ -162,13 +162,9 @@
             <a href="contact.html" class="link-arrow link-arrow--sm" data-hover><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>DISCUTER DE VOTRE PROJET</span></a>
           </div>
         </div>
-        <div class="peel" aria-hidden="false">
-          <div class="peel__cover"><button class="sticker" data-cursor="Décoller"><svg viewBox="0 0 48 60" aria-hidden="true"><use href="#pointer"/></svg><span>CLIQUE POUR<br>RÉVÉLER</span></button></div>
-          <div class="peel__back"></div>
-        </div>
       </div>
 
-      <div class="skill js-peel">
+      <div class="skill">
         <div class="skill__card">
           <img class="skill__img" src="assets/projets/skill-2.webp" alt="">
           <div class="skill__body">
@@ -178,13 +174,9 @@
             <a href="contact.html" class="link-arrow link-arrow--sm" data-hover><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>DISCUTER DE VOTRE PROJET</span></a>
           </div>
         </div>
-        <div class="peel">
-          <div class="peel__cover"><button class="sticker" data-cursor="Décoller"><svg viewBox="0 0 48 60" aria-hidden="true"><use href="#pointer"/></svg><span>CLIQUE POUR<br>RÉVÉLER</span></button></div>
-          <div class="peel__back"></div>
-        </div>
       </div>
 
-      <div class="skill js-peel">
+      <div class="skill">
         <div class="skill__card">
           <img class="skill__img" src="assets/projets/skill-3.webp" alt="">
           <div class="skill__body">
@@ -194,13 +186,9 @@
             <a href="contact.html" class="link-arrow link-arrow--sm" data-hover><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>DISCUTER DE VOTRE PROJET</span></a>
           </div>
         </div>
-        <div class="peel">
-          <div class="peel__cover"><button class="sticker" data-cursor="Décoller"><svg viewBox="0 0 48 60" aria-hidden="true"><use href="#pointer"/></svg><span>CLIQUE POUR<br>RÉVÉLER</span></button></div>
-          <div class="peel__back"></div>
-        </div>
       </div>
 
-      <div class="skill js-peel">
+      <div class="skill">
         <div class="skill__card">
           <img class="skill__img" src="assets/projets/skill-4.webp" alt="">
           <div class="skill__body">
@@ -209,10 +197,6 @@
             <ul class="tags"><li>MOTION DESIGN</li><li>INTERACTIONS</li></ul>
             <a href="contact.html" class="link-arrow link-arrow--sm" data-hover><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow-line"/></svg><span>DISCUTER DE VOTRE PROJET</span></a>
           </div>
-        </div>
-        <div class="peel">
-          <div class="peel__cover"><button class="sticker" data-cursor="Décoller"><svg viewBox="0 0 48 60" aria-hidden="true"><use href="#pointer"/></svg><span>CLIQUE POUR<br>RÉVÉLER</span></button></div>
-          <div class="peel__back"></div>
         </div>
       </div>
     </div>

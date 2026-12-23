@@ -57,7 +57,7 @@
   $$('[data-split="lines"]').forEach(splitLines);
 
   /* ---------------- Smooth scroll ---------------- */
-  const lenis = new Lenis({ lerp: reduce ? 1 : 0.085, wheelMultiplier: 1 });
+  const lenis = new Lenis({ lerp: reduce ? 1 : 0.065, wheelMultiplier: 0.9 });
   window.lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -203,11 +203,11 @@
   $$('.statement').forEach(sec => {
     gsap.fromTo($('.statement__sticky', sec), { y: 0 }, {
       y: () => innerHeight * 0.45, ease: 'none',
-      scrollTrigger: { trigger: sec, start: 'bottom bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true }
+      scrollTrigger: { trigger: sec, start: 'bottom bottom', end: 'bottom top', scrub: 1, invalidateOnRefresh: true }
     });
     gsap.fromTo($('.statement__sticky', sec), { opacity: 1 }, {
       opacity: 0.25, ease: 'none',
-      scrollTrigger: { trigger: sec, start: 'bottom 70%', end: 'bottom top', scrub: true }
+      scrollTrigger: { trigger: sec, start: 'bottom 70%', end: 'bottom top', scrub: 1 }
     });
   });
 
@@ -404,7 +404,7 @@
     cover.addEventListener('click', start);
   });
 
-  // entrée des cards (encore couvertes)
+  // entrée des cards
   gsap.from('.skill', {
     y: 60, autoAlpha: 0, stagger: 0.1, duration: 1.2, ease: 'expo.out',
     scrollTrigger: { trigger: '.skills__grid', start: 'top 85%' }
@@ -463,7 +463,7 @@
   /* le bloc témoignages reste statique ; transition parallax entre compétences et témoignages */
   gsap.fromTo('.skills > .container', { y: 0, opacity: 1 }, {
     y: () => innerHeight * 0.4, opacity: 0.35, ease: 'none',
-    scrollTrigger: { trigger: '.projects', start: 'top bottom', end: 'top top', scrub: true, invalidateOnRefresh: true }
+    scrollTrigger: { trigger: '.projects', start: 'top bottom', end: 'top top', scrub: 1, invalidateOnRefresh: true }
   });
   gsap.from('.reviews .flower', {
     rotate: -180, scale: 0, duration: 1.2, ease: 'back.out(1.6)',
@@ -630,3 +630,4 @@
   };
   if (document.readyState === 'complete') setTimeout(go, 700); else addEventListener('load', () => setTimeout(go, 700), { once: true });
 })();
+
