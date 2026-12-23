@@ -458,3 +458,7 @@ html.pt-on .loader{display:none}
 @media (max-width:900px){.stats{grid-template-columns:repeat(2,max-content);column-gap:2.4rem}.stat .label{font-size:1.5rem}}
 @media (max-width:380px){.stat .label{font-size:1rem}}
 @media (max-width:600px){.hero__kicker{white-space:nowrap;font-size:1.3rem}}
+/* hero épuré : nom et infos seuls, alignés à gauche ; menu à 16px */
+.pill--nav a{font-size:1.6rem}
+.hero__bottom{justify-content:flex-start}
+.hero__info{align-items:flex-start;text-align:left}
