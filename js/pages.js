@@ -28,7 +28,7 @@
   });
 
   /* ---- entrée du header ---- */
-  gsap.from('.header .pill', { yPercent: -160, duration: 1.2, stagger: 0.08, ease: 'expo.out', delay: 0.1 });
+  gsap.fromTo('.header .pill', { yPercent: -160 }, { yPercent: 0, duration: 1.2, stagger: 0.08, ease: 'expo.out', delay: 0.1 });
 
   /* ---- curseur ---- */
   const cursor = $('.cursor');
@@ -78,9 +78,9 @@
       [...word].forEach(ch => { const w = document.createElement('span'); w.className = 'c-wrap'; const c = document.createElement('span'); c.className = 'c'; c.style.display = 'inline-block'; c.textContent = ch; w.append(c); ww.append(w); });
       ft.append(ww);
     });
-    gsap.from('.footer__title .c', { yPercent: 110, duration: 1.1, stagger: 0.022, ease: 'expo.out', scrollTrigger: { trigger: ft, start: 'top 85%' } });
+    gsap.fromTo('.footer__title .c', { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.022, ease: 'expo.out', scrollTrigger: { trigger: ft, start: 'top 85%' } });
   }
-  gsap.from('.footer__giant span', { yPercent: 100, stagger: 0.06, ease: 'none', scrollTrigger: { trigger: '.footer__giant', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
+  gsap.fromTo('.footer__giant span', { yPercent: 100 }, { yPercent: 0, stagger: 0.06, ease: 'none', scrollTrigger: { trigger: '.footer__giant', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
 
   /* ---- formulaire de contact : ouvre le logiciel de mail avec le message ---- */
   const form = $('#contact-form');

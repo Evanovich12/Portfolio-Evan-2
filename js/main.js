@@ -329,13 +329,13 @@
      5. TITRES DE SECTION — lignes qui montent
      ========================================================= */
   $$('.sec-title').forEach(t => {
-    gsap.from($$('.line > span', t), {
-      yPercent: 110, duration: 1.2, stagger: 0.1, ease: 'expo.out',
+    gsap.fromTo($$('.line > span', t), { yPercent: 110 }, {
+      yPercent: 0, duration: reduce ? 0.3 : 1.2, stagger: 0.1, ease: 'expo.out',
       scrollTrigger: { trigger: t, start: 'top 85%' }
     });
   });
-  $$('.sec-head .btn').forEach(b => gsap.from(b, {
-    autoAlpha: 0, x: 40, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 90%' }
+  $$('.sec-head .btn').forEach(b => gsap.fromTo(b, { autoAlpha: 0, x: 40 }, {
+    autoAlpha: 1, x: 0, duration: reduce ? 0.3 : 1, ease: 'expo.out', scrollTrigger: { trigger: b, start: 'top 90%' }
   }));
 
   /* =========================================================
@@ -406,9 +406,10 @@
   });
 
   // entrée des cards
-  gsap.from('.skill', {
-    y: 60, autoAlpha: 0, stagger: 0.1, duration: 1.2, ease: 'expo.out',
-    scrollTrigger: { trigger: '.skills__grid', start: 'top 85%' }
+  // valeurs de départ ET d'arrivée explicites : les cards finissent toujours visibles
+  gsap.fromTo('.skill', { y: 60, autoAlpha: 0 }, {
+    y: 0, autoAlpha: 1, stagger: 0.1, duration: reduce ? 0.3 : 1.2, ease: 'expo.out', clearProps: 'transform,opacity,visibility',
+    scrollTrigger: { trigger: '.skills__grid', start: 'top 85%', once: true }
   });
 
   // la section marque un arrêt : on ne peut pas la traverser d'un seul coup de molette
@@ -452,8 +453,8 @@
     tl.to({}, { duration: HOLD });
   });
   mm.add('(max-width: 900px)', () => {
-    projects.forEach(p => gsap.from(p, {
-      y: 60, autoAlpha: 0, duration: 1, ease: 'expo.out',
+    projects.forEach(p => gsap.fromTo(p, { y: 60, autoAlpha: 0 }, {
+      y: 0, autoAlpha: 1, duration: reduce ? 0.3 : 1, ease: 'expo.out',
       scrollTrigger: { trigger: p, start: 'top 88%' }
     }));
   });
@@ -466,8 +467,8 @@
     y: () => innerHeight * 0.4, opacity: 0.35, ease: 'none',
     scrollTrigger: { trigger: '.projects', start: 'top bottom', end: 'top top', scrub: 1, invalidateOnRefresh: true }
   });
-  gsap.from('.reviews .flower', {
-    rotate: -180, scale: 0, duration: 1.2, ease: 'back.out(1.6)',
+  gsap.fromTo('.reviews .flower', { rotate: -180, scale: 0 }, {
+    rotate: 0, scale: 1, duration: reduce ? 0.3 : 1.2, ease: 'back.out(1.6)',
     scrollTrigger: { trigger: '.reviews__head', start: 'top 80%' }
   });
   ScrollTrigger.create({
@@ -483,16 +484,16 @@
   /* =========================================================
      9. FOOTER
      ========================================================= */
-  gsap.from('.footer__title .c', {
-    yPercent: 110, duration: 1.1, stagger: 0.022, ease: 'expo.out',
+  gsap.fromTo('.footer__title .c', { yPercent: 110 }, {
+    yPercent: 0, duration: reduce ? 0.3 : 1.1, stagger: 0.022, ease: 'expo.out',
     scrollTrigger: { trigger: '.footer__title', start: 'top 85%' }
   });
-  gsap.from('.footer .btn--xl', {
-    autoAlpha: 0, scale: 0.8, duration: 1, ease: 'back.out(1.7)',
+  gsap.fromTo('.footer .btn--xl', { autoAlpha: 0, scale: 0.8 }, {
+    autoAlpha: 1, scale: 1, duration: reduce ? 0.3 : 1, ease: 'back.out(1.7)',
     scrollTrigger: { trigger: '.footer .btn--xl', start: 'top 92%' }
   });
-    gsap.from('.footer__giant span', {
-    yPercent: 100, stagger: 0.06, ease: 'none',
+    gsap.fromTo('.footer__giant span', { yPercent: 100 }, {
+    yPercent: 0, stagger: 0.06, ease: 'none',
     scrollTrigger: { trigger: '.footer__giant', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 }
   });
 

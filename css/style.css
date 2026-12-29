@@ -437,7 +437,6 @@ html.pt-on .loader{display:none}
 .skip:focus{transform:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .hero__vid{display:none}
   .hero__bg{background:url(../assets/hero-bg-poster.jpg) center/cover}
 }
 /* très petits écrans (≤ 380px) */
