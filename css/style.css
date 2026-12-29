@@ -436,7 +436,8 @@ html.pt-on .loader{display:none}
 .skip{position:fixed;left:1.6rem;top:1.6rem;z-index:300;padding:1.2rem 2rem;background:#004DFF;color:#fff;font-family:var(--f-display);font-size:1.6rem;border-radius:.8rem;transform:translateY(-200%);transition:transform .3s}
 .skip:focus{transform:none}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  /* pas de raccourci sur les transitions : il fausse les mesures des sections épinglées */
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
   .hero__bg{background:url(../assets/hero-bg-poster.jpg) center/cover}
 }
 /* très petits écrans (≤ 380px) */

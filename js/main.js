@@ -57,7 +57,7 @@
   $$('[data-split="lines"]').forEach(splitLines);
 
   /* ---------------- Smooth scroll ---------------- */
-  const lenis = new Lenis({ lerp: reduce ? 1 : 0.075, wheelMultiplier: 0.95 });
+  const lenis = new Lenis({ lerp: reduce ? 0.12 : 0.075, wheelMultiplier: 0.95 });
   window.lenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -170,7 +170,7 @@
         document.body.classList.remove('is-loading');
         $('.loader').style.display = 'none';
         lenis.start();
-        ScrollTrigger.refresh();
+        ScrollTrigger.sort(); ScrollTrigger.refresh();
       }, '-=1.4');
   }
 
@@ -416,7 +416,7 @@
   gsap.matchMedia().add('(min-width: 901px)', () => {
     // le blocage se cale sur le contenu (titre + compétences) centré sous le menu, pas sur le bas de la section
     const box = $('.skills > .container');
-    ScrollTrigger.create({ trigger: box, pin: '.skills', start: () => (box.offsetHeight > innerHeight - 140 ? 'top top+=110' : 'center center+=45'), end: '+=40%', pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true });
+    ScrollTrigger.create({ trigger: box, pin: '.skills', start: () => (box.offsetHeight > innerHeight - 140 ? 'top top+=110' : 'center center+=45'), end: '+=40%', pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 30 });
   });
 
   /* =========================================================
@@ -436,7 +436,7 @@
       scrollTrigger: {
         trigger: '.projects__pin', start: 'top top',
         end: () => '+=' + innerHeight * 1.2 * steps,
-        pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true
+        pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 20
       }
     });
     // chaque projet reste un moment à l'écran (lecture + bouton « voir les détails ») avant le suivant
@@ -478,7 +478,7 @@
 
   // léger arrêt sur les avis avant d'arriver au footer
   gsap.matchMedia().add('(min-width: 901px)', () => {
-    ScrollTrigger.create({ trigger: '.reviews', pin: true, start: 'bottom bottom', end: '+=35%', pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true });
+    ScrollTrigger.create({ trigger: '.reviews', pin: true, start: 'bottom bottom', end: '+=35%', pinSpacing: true, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: 10 });
   });
 
   /* =========================================================
