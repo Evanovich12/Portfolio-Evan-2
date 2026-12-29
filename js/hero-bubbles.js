@@ -18,14 +18,20 @@
   bg.appendChild(canvas);
   const gl = canvas.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
   if (!gl) { canvas.remove(); return; } // pas de WebGL : les bulles CSS restent
+  // contexte perdu (carte graphique saturée) : on revient aux bulles CSS
+  let lost = false;
+  canvas.addEventListener('webglcontextlost', () => {
+    lost = true; hero.classList.remove('has-bubbles'); spans.forEach(s => (s.style.animation = '')); canvas.remove();
+  });
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- Bulles : position et taille reprises des bulles CSS ---- */
   let W = 0, H = 0, dpr = 1, balls = [];
   function measure() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
     W = hero.clientWidth; H = hero.clientHeight;
+    // grands écrans : on plafonne le nombre de pixels calculés (sinon la carte graphique sature et la vidéo décroche)
+    dpr = Math.max(0.75, Math.min(devicePixelRatio || 1, 2, Math.sqrt(2.6e6 / Math.max(1, W * H))));
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
     const hb = hero.getBoundingClientRect();
@@ -129,10 +135,15 @@
   [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
   [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, 1, 1, 0, gl.RGB, gl.UNSIGNED_BYTE, new Uint8Array([235, 236, 242]));
-  let vidOK = !!video;
+  let vidOK = !!video, fresh = true, uploaded = false;
+  // on ne renvoie l'image de la vidéo à la carte graphique que lorsqu'elle change
+  const rvfc = video && 'requestVideoFrameCallback' in video;
+  if (rvfc) { const mark = () => { fresh = true; video.requestVideoFrameCallback(mark); }; video.requestVideoFrameCallback(mark); }
   function uploadVideo() {
     if (!vidOK || video.readyState < 2) return false;
-    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); return true; }
+    if (rvfc && !fresh && uploaded) return true;
+    fresh = false;
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, video); uploaded = true; return true; }
     catch (e) { vidOK = false; return false; }  // ouverture en local (file://) : pas de réfraction, bulles transparentes
   }
   function videoRect() {
@@ -151,9 +162,13 @@
   hero.addEventListener('pointerleave', () => { mx = my = null; });
 
   const data = new Float32Array(8 * 3);
+  let last = 0;
   function frame(now) {
     raf = 0;
-    if (!visible) return;
+    if (!visible || lost) return;
+    // écrans 120/144 Hz : ~60 images/s suffisent
+    if (now - last < 15) { raf = requestAnimationFrame(frame); return; }
+    last = now;
     const t = reduce ? 0 : now / 1000;
     balls.forEach((o, i) => {
       // flottement naturel : deux sinusoïdes lentes et décalées, plus une légère respiration
@@ -191,6 +206,6 @@
     if (visible && !raf) raf = requestAnimationFrame(frame);
   }).observe(hero);
   let rt;
-  addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 150); });
+  addEventListener('resize', () => { if (lost) return; clearTimeout(rt); rt = setTimeout(measure, 150); });
   measure();
 })();

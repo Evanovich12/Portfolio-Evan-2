@@ -12,6 +12,11 @@ document.querySelectorAll('.statement').forEach(sec => {
   const title = sec.querySelector('.statement__text');
   const gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: true });
   if (!gl) return; // pas de WebGL : le texte HTML normal reste affiché
+  // si la carte graphique lâche le contexte (grands écrans, onglets nombreux), on rend le texte HTML normal
+  let lost = false;
+  canvas.addEventListener('webglcontextlost', e => {
+    lost = true; sec.classList.remove('has-glass'); canvas.style.display = 'none';
+  });
 
   /* ---- Réglages ---- */
   const BG = '#151515';
@@ -26,8 +31,9 @@ document.querySelectorAll('.statement').forEach(sec => {
   const tc = document.createElement('canvas'), tx = tc.getContext('2d');
   let W = 0, H = 0, dpr = 1;
   function resize() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
     W = sticky.clientWidth; H = sticky.clientHeight;
+    // grands écrans : nombre de pixels plafonné pour rester fluide
+    dpr = Math.max(0.75, Math.min(devicePixelRatio || 1, 2, Math.sqrt(3.2e6 / Math.max(1, W * H))));
     canvas.width = tc.width = Math.round(W * dpr);
     canvas.height = tc.height = Math.round(H * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -127,9 +133,13 @@ document.querySelectorAll('.statement').forEach(sec => {
     if (visible && !raf) raf = requestAnimationFrame(frame);
   }).observe(sec);
 
+  let last = 0;
   function frame(now) {
     raf = 0;
-    if (!visible) return;
+    if (!visible || lost) return;
+    // écrans 120/144 Hz : on reste à ~60 images/s pour ne pas saturer la carte graphique
+    if (now - last < 15) { raf = requestAnimationFrame(frame); return; }
+    last = now;
     const t = now / 1000;
     // cible : la souris, ou une dérive douce quand elle ne bouge pas (et sur mobile)
     const idle = !hover || mx === null || now - lastMove > 2500;
@@ -154,7 +164,7 @@ document.querySelectorAll('.statement').forEach(sec => {
     raf = requestAnimationFrame(frame);
   }
 
-  const start = () => { resize(); sec.classList.add('has-glass'); if (visible && !raf) raf = requestAnimationFrame(frame); };
+  const start = () => { if (lost) return; resize(); sec.classList.add('has-glass'); if (visible && !raf) raf = requestAnimationFrame(frame); };
   addEventListener('resize', resize);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
 });

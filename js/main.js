@@ -273,7 +273,8 @@
     drawn = i;
   }
   function sizeCanvas() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    // la séquence fait 1672 px de large : inutile de calculer bien plus que ça
+    const dpr = Math.max(0.75, Math.min(devicePixelRatio || 1, 2, 2600 / Math.max(1, stage.offsetWidth)));
     seqCanvas.width = Math.round(stage.offsetWidth * dpr);
     seqCanvas.height = Math.round(stage.offsetHeight * dpr);
     ctx.imageSmoothingQuality = 'high';
@@ -535,6 +536,14 @@
   if (!v) return;
   const slow = () => { v.playbackRate = 0.45; };
   slow(); v.addEventListener('loadedmetadata', slow); v.addEventListener('play', slow);
+  // relance si le navigateur n'a pas démarré la lecture tout seul (économie d'énergie, onglet en arrière-plan…)
+  v.muted = true;
+  const kick = () => { if (v.paused && !document.hidden) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } };
+  ['canplay', 'loadeddata', 'stalled', 'suspend'].forEach(ev => v.addEventListener(ev, kick));
+  document.addEventListener('visibilitychange', kick);
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, kick, { passive: true }));
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) kick(); }).observe(v);
+  setTimeout(kick, 1500);
 })();
 
 /* =========================================================
