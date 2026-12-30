@@ -108,21 +108,42 @@
       if (!/^https?:$/.test(location.protocol)) return mailto();
       const btn = form.querySelector('button[type=submit]');
       btn.disabled = true; status.textContent = 'Envoi en cours…';
-      fetch('https://formsubmit.co/ajax/evangc1212@gmail.com', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          _subject: `Nouveau message du portfolio — ${d.prenom} ${d.nom}`, _template: 'table', _captcha: 'false', _replyto: d.email,
-          'Prénom': d.prenom, 'Nom': d.nom, 'Email': d.email, 'Téléphone': d.tel, 'Message': d.message
-        })
-      })
+      const done = () => {
+        form.reset(); status.textContent = 'Merci ! Votre message est bien envoyé, je vous réponds très vite.';
+        form.classList.add('is-sent');
+      };
+      // délai max par tentative, pour ne jamais rester bloqué sur « Envoi en cours… »
+      const post = (url, body, ms) => {
+        const c = 'AbortController' in window ? new AbortController() : null;
+        const t = c && setTimeout(() => c.abort(), ms);
+        return fetch(url, {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body), signal: c ? c.signal : undefined
+        }).finally(() => clearTimeout(t));
+      };
+      // 1) fonction du site (Resend) ; 2) FormSubmit en secours si elle n'est pas configurée
+      const viaFormSubmit = () => post('https://formsubmit.co/ajax/evangc1212@gmail.com', {
+        _subject: `Nouveau message du portfolio — ${d.prenom} ${d.nom}`, _template: 'table', _captcha: 'false', _replyto: d.email,
+        'Prénom': d.prenom, 'Nom': d.nom, 'Email': d.email, 'Téléphone': d.tel, 'Message': d.message
+      }, 20000).then(async r => {
+        const res = await r.json().catch(() => ({}));
+        if (String(res.success) === 'true') return done();
+        if (/activat/i.test(res.message || '')) throw new Error('formulaire FormSubmit pas encore activé');
+        throw new Error(res.message || ('Erreur ' + r.status));
+      });
+      post('/api/contact', d, 15000)
         .then(async r => {
+          if (r.ok) return done();
           const res = await r.json().catch(() => ({}));
-          if (/activat/i.test(res.message || '')) { status.textContent = 'Formulaire pas encore activé : un mail d’activation FormSubmit vient d’être envoyé à evangc1212@gmail.com (regarde aussi les spams).'; return; }
-          if (!r.ok || String(res.success) === 'false') throw new Error(res.message || ('Erreur ' + r.status));
-          form.reset(); status.textContent = 'Merci ! Votre message est bien envoyé, je vous réponds très vite.';
-          form.classList.add('is-sent');
+          if (r.status === 501 || r.status === 404 || res.fallback) return viaFormSubmit();
+          throw new Error(res.error || ('Erreur ' + r.status));
         })
-        .catch(err => { console.warn('Envoi du formulaire impossible :', err && err.message); status.textContent = 'L’envoi direct a échoué (' + ((err && err.message) || 'réseau') + '). Votre logiciel de mail va s’ouvrir à la place.'; setTimeout(mailto, 1800); })
+        .catch(err => {
+          const m = err && err.name === 'AbortError' ? 'délai dépassé' : ((err && err.message) || 'réseau');
+          console.warn('Envoi du formulaire impossible :', m);
+          status.textContent = 'L’envoi direct a échoué (' + m + '). Votre logiciel de mail va s’ouvrir à la place.';
+          setTimeout(mailto, 1800);
+        })
         .finally(() => { btn.disabled = false; });
     });
   }
