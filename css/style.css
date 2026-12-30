@@ -32,7 +32,8 @@
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:calc(100vw / 144);-webkit-text-size-adjust:100%}
-@media (min-width:2560px){html{font-size:17.78px}}
+/* ordinateur : on suit la dimension la plus contraignante (largeur OU hauteur), pour que chaque section tienne dans l'écran */
+@media (min-width:901px){html{font-size:min(100vw / 144, 100vh / 86, 17.78px)}}
 body{background:var(--dark);color:var(--white);font-family:var(--f-body);font-size:1.6rem;line-height:1.4;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.is-loading{overflow:hidden}
 img{display:block;max-width:100%}
