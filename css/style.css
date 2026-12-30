@@ -482,4 +482,6 @@ html,body{overscroll-behavior-x:none}
   .pill--nav{gap:24px;padding:0 24px}
   .pill--contact{height:56px;gap:12px;padding:0 28px 0 8px}
   .pill--contact img{width:40px;height:40px;border-radius:7px}
+  /* centrage optique : la police laisse plus de place sous les capitales qu'au-dessus */
+  .pill--nav a,.pill--contact span{top:3px}
 }
