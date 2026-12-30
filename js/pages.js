@@ -89,7 +89,8 @@
     form.addEventListener('submit', e => {
       e.preventDefault();
       let ok = true;
-      $$('input, textarea', form).forEach(f => {
+      // on ne vérifie que les vrais champs (le champ anti-robot caché est ignoré)
+      $$('.field input, .field textarea', form).forEach(f => {
         const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
         f.closest('.field').classList.toggle('is-error', bad); if (bad) ok = false;
       });
