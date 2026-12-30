@@ -472,3 +472,14 @@ html.pt-on .loader{display:none}
 .hero__bottom{justify-content:flex-start}
 .hero__info{align-items:flex-start;text-align:left}
 html,body{overscroll-behavior-x:none}
+
+/* Header : taille figée à celle de la maquette 1440 (texte 16 px) sur tous les écrans d’ordinateur */
+@media (min-width:901px){
+  .pill--nav a,.pill--contact span{font-size:16px}
+  .pill{height:56px;border-radius:10px}
+  .pill--logo{width:160px}
+  .logo-img{height:34px}
+  .pill--nav{gap:24px;padding:0 24px}
+  .pill--contact{height:56px;gap:12px;padding:0 28px 0 8px}
+  .pill--contact img{width:40px;height:40px;border-radius:7px}
+}
