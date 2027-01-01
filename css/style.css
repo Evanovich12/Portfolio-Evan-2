@@ -486,3 +486,7 @@ html,body{overscroll-behavior-x:none}
   /* centrage optique : la police laisse plus de place sous les capitales qu'au-dessus */
   .pill--nav a,.pill--contact span{top:3px}
 }
+
+/* ligne légale du footer (toutes les pages) */
+.footer__legal{display:flex;justify-content:center;gap:2.4rem;flex-wrap:wrap;margin-top:2rem;padding:0 3.2rem;font-family:var(--f-mono);font-size:1.2rem;opacity:.6}
+.footer__legal a:hover{text-decoration:underline;text-underline-offset:.2em}

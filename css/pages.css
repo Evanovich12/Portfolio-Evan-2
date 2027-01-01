@@ -131,3 +131,31 @@ body.subpage.is-light{background:var(--light);color:var(--dark)}
   .next-card__tags{left:2rem;bottom:auto;top:2rem;font-size:1.3rem;padding:.7rem 1.2rem}
   .next-card__title{left:2rem;right:2rem;bottom:2rem;font-size:2.8rem}
 }
+
+/* ---------- Pages légales & 404 ---------- */
+.legal{padding-top:16rem;padding-bottom:10rem;width:min(96rem,calc(100% - 6.4rem))}
+.legal__kicker{font-family:var(--f-mono);font-size:1.3rem;letter-spacing:.08em;opacity:.55}
+.legal__title{margin-top:1.2rem;font-family:var(--f-display);font-weight:400;font-size:6.4rem;line-height:1}
+.legal__body{margin-top:5.6rem;font-family:var(--f-body);font-size:1.6rem;line-height:1.7;color:rgba(21,21,21,.78)}
+.legal__body h2{margin:4.8rem 0 1.2rem;padding-top:2.4rem;border-top:1px solid rgba(21,21,21,.12);font-family:var(--f-display);font-weight:400;font-size:2.6rem;line-height:1.2;color:var(--dark)}
+.legal__body h2:first-child{margin-top:0}
+.legal__body p + p,.legal__body ul + p,.legal__body p + ul{margin-top:1.2rem}
+.legal__body ul{padding-left:2rem;list-style:disc}
+.legal__body li + li{margin-top:.4rem}
+.legal__body a{text-decoration:underline;text-underline-offset:.2em}
+.legal__body strong{color:var(--dark);font-weight:600}
+.legal__todo{background:#fff2b3;padding:0 .4rem;border-radius:.3rem}
+.notfound{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:14rem 0 8rem;width:min(120rem,calc(100% - 6.4rem))}
+.notfound__title{margin-top:1.6rem;font-family:var(--f-display);font-weight:400;font-size:12rem;line-height:.92}
+.notfound__sub{margin-top:2.4rem;font-family:var(--f-body);font-size:1.8rem;line-height:1.5;color:rgba(21,21,21,.7);max-width:56rem}
+.notfound__actions{margin-top:4rem;display:flex;align-items:center;gap:3.2rem;flex-wrap:wrap}
+@media (max-width:900px){
+  .legal{padding-top:12rem;width:calc(100% - 3.2rem)}
+  .legal__title{font-size:4rem}
+  .legal__body{font-size:1.5rem}
+  .legal__body h2{font-size:2.2rem}
+  .notfound{width:calc(100% - 3.2rem)}
+  .notfound__title{font-size:6.4rem}
+}
+.form__legal{font-family:var(--f-body);font-size:1.3rem;line-height:1.5;opacity:.55}
+.form__legal a{text-decoration:underline;text-underline-offset:.2em}
