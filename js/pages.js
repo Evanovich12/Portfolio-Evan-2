@@ -83,6 +83,55 @@
   gsap.fromTo('.footer__giant span', { yPercent: 100 }, { yPercent: 0, stagger: 0.06, ease: 'none', scrollTrigger: { trigger: '.footer__giant', start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } });
 
   /* ---- formulaire de contact : ouvre le logiciel de mail avec le message ---- */
+  // ---------- Questionnaire de projet (brief.html) ----------
+  const brief = $('#brief-form');
+  if (brief) {
+    const status = $('.form__status', brief);
+    brief.addEventListener('submit', e => {
+      e.preventDefault();
+      let ok = true;
+      $$('.field input[required], .field textarea[required]', brief).forEach(f => {
+        const bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+        f.closest('.field').classList.toggle('is-error', bad); if (bad) ok = false;
+      });
+      if (!ok) { status.textContent = 'Merci de remplir les champs marqués d’une étoile.'; $('.is-error', brief).scrollIntoView({ block: 'center' }); return; }
+      if (brief.elements._honey.value) return;
+      const v = n => (brief.elements[n] ? brief.elements[n].value.trim() : '');
+      const fields = {};
+      $$('.field', brief).forEach(el => {
+        if (el.matches('fieldset')) {
+          const picked = $$('input:checked', el).map(i => i.value);
+          if (picked.length) fields[el.dataset.label] = picked.join(', ');
+        } else {
+          const f = el.querySelector('input, textarea');
+          if (f && !['prenom', 'nom', 'email', 'tel'].includes(f.name) && f.value.trim()) fields[f.dataset.label] = f.value.trim();
+        }
+      });
+      const d = { kind: 'brief', prenom: v('prenom'), nom: v('nom'), email: v('email'), tel: v('tel'), fields };
+      const mailto = () => {
+        const body = Object.entries(fields).map(([k, x]) => `${k} : ${x}`).join('\n\n') + `\n\n${d.prenom} ${d.nom}\n${d.email}\n${d.tel}`;
+        location.href = `mailto:evangc1212@gmail.com?subject=${encodeURIComponent('Questionnaire projet — ' + d.prenom + ' ' + d.nom)}&body=${encodeURIComponent(body)}`;
+        status.textContent = 'Votre logiciel de mail va s’ouvrir avec vos réponses.';
+      };
+      if (!/^https?:$/.test(location.protocol)) return mailto();
+      const btn = brief.querySelector('button[type=submit]');
+      btn.disabled = true; status.textContent = 'Envoi en cours…';
+      const c = 'AbortController' in window ? new AbortController() : null;
+      const t = c && setTimeout(() => c.abort(), 15000);
+      fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: c ? c.signal : undefined })
+        .then(async r => {
+          if (r.ok) { brief.reset(); status.textContent = 'Merci ! Vos réponses sont bien arrivées, je reviens vers vous sous 48 h.'; return; }
+          const res = await r.json().catch(() => ({}));
+          throw new Error(res.error || ('Erreur ' + r.status));
+        })
+        .catch(err => {
+          status.textContent = 'L’envoi direct a échoué (' + ((err && err.name === 'AbortError') ? 'délai dépassé' : err.message) + '). Votre logiciel de mail va s’ouvrir à la place.';
+          setTimeout(mailto, 1800);
+        })
+        .finally(() => { clearTimeout(t); btn.disabled = false; });
+    });
+  }
+
   const form = $('#contact-form');
   if (form) {
     const status = $('.form__status', form);

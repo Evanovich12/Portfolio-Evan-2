@@ -159,3 +159,26 @@ body.subpage.is-light{background:var(--light);color:var(--dark)}
 }
 .form__legal{font-family:var(--f-body);font-size:1.3rem;line-height:1.5;opacity:.55}
 .form__legal a{text-decoration:underline;text-underline-offset:.2em}
+
+/* ---------- Questionnaire de projet ---------- */
+.brief{padding-top:16rem;padding-bottom:10rem;width:min(96rem,calc(100% - 6.4rem))}
+.brief__sub{margin-top:2.4rem;font-family:var(--f-body);font-size:1.7rem;line-height:1.55;color:rgba(21,21,21,.7);max-width:64rem}
+.brief__form{margin-top:4rem}
+.brief__step{display:flex;align-items:baseline;gap:1.6rem;margin-top:4rem;padding-top:2.4rem;border-top:1px solid rgba(21,21,21,.12)}
+.brief__step:first-of-type{margin-top:0}
+.brief__num{font-family:var(--f-mono);font-size:1.3rem;color:var(--purple-2)}
+.brief__h{font-family:var(--f-display);font-weight:400;font-size:3.2rem;line-height:1}
+.chips{border:0;padding:0;margin:0;min-width:0}
+.chips legend{font-family:var(--f-mono);font-size:1.2rem;letter-spacing:.04em;margin-bottom:1.2rem;padding:0}
+.chips__row{display:flex;flex-wrap:wrap;gap:.8rem}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;font-family:var(--f-body);font-size:1.5rem;line-height:1;padding:1.1rem 1.6rem;border:1px solid rgba(21,21,21,.25);border-radius:999px;transition:background .25s,color .25s,border-color .25s}
+.chip:hover span{border-color:var(--dark)}
+.chip input:checked + span{background:var(--dark);color:var(--light);border-color:var(--dark)}
+.chip input:focus-visible + span{outline:2px solid var(--purple-2);outline-offset:2px}
+@media (max-width:900px){
+  .brief{padding-top:12rem;width:calc(100% - 3.2rem)}
+  .brief__h{font-size:2.4rem}
+  .chip span{font-size:1.4rem;padding:1rem 1.4rem}
+}
